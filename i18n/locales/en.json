@@ -73,6 +73,8 @@
     "switch": "Shift gallery depth"
   },
   "compass": {
+    "wing": "Wing {numeral}",
+    "bayCount": "Bay {current} / {total}",
     "label": "Exhibition hierarchy rail",
     "prev": "Previous",
     "next": "Next",
@@ -323,5 +325,12 @@
     "components": "Objects & Frames",
     "specimen": "Dương Phúc Khang — kẻ ngắm thiên nga lướt trên mặt hồ, ước mộng chẳng hề phai.",
     "singleUseNote": "Frame 1 (Baroque) and Frame 2 (Gothic) are strictly reserved for single use in the Vestibule Hero and Projects Flagship."
+  },
+  "guide": {
+    "eyebrow": "A note for visitors",
+    "bays": "Scroll to walk through each bay",
+    "baysTouch": "Swipe up to walk through each bay",
+    "wings": "At the last bay, tap › to enter a new wing",
+    "dismiss": "Understood"
   }
 }

@@ -18,6 +18,7 @@ const {
   next,
   prev,
 } = useExhibitionStage()
+const { isOpen: isGuideOpen } = useWayfindingGuide()
 
 const currentRoom = computed(() => findRoom(stripLocalePrefix(route.path)) ?? ROOMS[0]!)
 const nextWing = computed(() => nextRoom(currentRoom.value.key))
@@ -64,7 +65,7 @@ watch([activeIndex, () => route.path], armReadingCadence)
 onMounted(armReadingCadence)
 onBeforeUnmount(() => clearTimeout(readTimer))
 
-const isVisible = computed(() => isRevealed.value || isHovered.value)
+const isVisible = computed(() => isRevealed.value || isHovered.value || isGuideOpen.value)
 
 function handleAdvance(event: MouseEvent) {
   // Bỏ trạng thái focus khi click chuột để tránh dính khung viền khi chuyển trang liên tục.
@@ -103,6 +104,7 @@ function handlePointerLeave() {
       'edge-beacon--visible': isVisible,
       'edge-beacon--glow': isRevealed,
       'edge-beacon--wing': !isStageMode || isLast,
+      'edge-beacon--beckon': isGuideOpen,
     }"
     :aria-label="beaconCaption"
     @click="handleAdvance"
@@ -147,7 +149,10 @@ function handlePointerLeave() {
   </button>
 
   <!-- MOBILE (< md): Nét gãy `‹` và `›` tinh gọn, bỏ đường gạch vàng ngang -->
-  <div class="pointer-events-none fixed inset-x-5 bottom-4 z-30 flex items-center justify-between md:hidden">
+  <div
+    class="pointer-events-none fixed inset-x-5 bottom-4 z-30 flex items-center justify-between md:hidden"
+    :class="{ 'edge-beacon--beckon': isGuideOpen }"
+  >
     <button
       v-if="isStageMode && !isFirst"
       type="button"
@@ -322,10 +327,30 @@ function handlePointerLeave() {
   color: color-mix(in oklab, var(--text-muted) 48%, transparent);
 }
 
+/* Thẻ chú giải đang mở: `›` nổi lên trên lớp mờ và ánh lên một lần, để người xem nối lời chỉ dẫn với nút thật. */
+.edge-beacon--beckon {
+  z-index: 76;
+}
+
+.edge-beacon--beckon .chevron-main,
+.edge-beacon--beckon .mobile-cue--next {
+  animation: beacon-beckon 1.8s var(--ease-museum) 0.4s 1 both;
+}
+
+@keyframes beacon-beckon {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  45% { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--accent-primary) 70%, transparent)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .edge-beacon--glow .chevron-main {
     animation: none;
     opacity: 0.9;
+  }
+
+  .edge-beacon--beckon .chevron-main,
+  .edge-beacon--beckon .mobile-cue--next {
+    animation: none;
   }
 }
 </style>

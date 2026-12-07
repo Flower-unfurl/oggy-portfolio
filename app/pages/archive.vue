@@ -150,6 +150,7 @@ onMounted(() => {
           <EngravingFrame
             variant="rose"
             mount
+            bleed
           >
             <div class="museum-slate p-6 sm:p-8">
               <p class="label-mono text-accent">
@@ -168,7 +169,7 @@ onMounted(() => {
               <div class="mt-6 flex flex-wrap gap-3">
                 <a
                   :href="`mailto:${SITE.email}`"
-                  class="museum-btn-primary label-mono"
+                  class="museum-btn-primary label-mono w-full justify-center sm:w-auto"
                 >
                   <Icon
                     name="ph:envelope-simple-light"
@@ -180,7 +181,7 @@ onMounted(() => {
 
                 <button
                   type="button"
-                  class="vintage-btn label-mono"
+                  class="vintage-btn label-mono w-full justify-center sm:w-auto"
                   @click="copyAddress"
                 >
                   <Icon

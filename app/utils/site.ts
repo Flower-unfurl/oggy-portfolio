@@ -17,8 +17,8 @@ export const SITE = {
     { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'ph:linkedin-logo-light' },
   ],
   cv: {
-    vi: '/cv/oggykhang-cv-vi.pdf',
-    en: '/cv/oggykhang-cv-en.pdf',
+    vi: '/cv/cv.pdf',
+    en: '/cv/cv.pdf',
   },
 } as const
 

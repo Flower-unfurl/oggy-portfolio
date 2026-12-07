@@ -7,12 +7,18 @@ interface Props {
   aspect?: string
   /** Dùng chế độ Outer L-Mount cho thẻ nội dung tự do (không ép aspect-ratio, tránh đè chữ). */
   mount?: boolean
+  /**
+   * Chỉ cho chế độ mount: thẻ bên trong rộng hết cột (thẳng hàng với các phần tử khác),
+   * còn hoạ tiết lùi ra ngoài lề đúng bằng độ dày rãnh để góc chữ L vẫn ôm khít góc thẻ.
+   */
+  bleed?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'vine',
   aspect: undefined,
   mount: false,
+  bleed: false,
 })
 
 const meta = computed(() => ENGRAVING_FRAMES[props.variant])
@@ -49,7 +55,7 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
   <div
     v-else-if="isOuterMount"
     class="engraving-mount relative overflow-visible"
-    :class="`engraving-mount--${variant}`"
+    :class="[`engraving-mount--${variant}`, { 'engraving-mount--bleed': bleed && !aspect }]"
   >
     <img
       :src="meta.src"
@@ -131,23 +137,45 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
 
 /* Gờ khung ôm ngoài: padding tạo rãnh tối vừa đúng độ dày thân chữ L của từng hoạ tiết */
 .engraving-mount--dragon {
-  padding: clamp(1.75rem, 6.2%, 2.45rem) clamp(1.75rem, 6.2%, 2.45rem) 0 0;
+  --engraving-gutter: clamp(1.75rem, 6.2%, 2.45rem);
+  padding: var(--engraving-gutter) var(--engraving-gutter) 0 0;
 }
 
 .engraving-mount--vine {
-  padding: clamp(1.75rem, 6.2%, 2.45rem) 0 0 clamp(1.75rem, 6.2%, 2.45rem);
+  --engraving-gutter: clamp(1.75rem, 6.2%, 2.45rem);
+  padding: var(--engraving-gutter) 0 0 var(--engraving-gutter);
 }
 
 .engraving-mount--rose {
-  padding: clamp(1.5rem, 5.2%, 2.05rem) 0 0 clamp(1.5rem, 5.2%, 2.05rem);
+  --engraving-gutter: clamp(1.5rem, 5.2%, 2.05rem);
+  padding: var(--engraving-gutter) 0 0 var(--engraving-gutter);
 }
 
 .engraving-mount--seraph {
-  padding: clamp(1.75rem, 6%, 2.35rem) 0 0 clamp(1.75rem, 6%, 2.35rem);
+  --engraving-gutter: clamp(1.75rem, 6%, 2.35rem);
+  padding: var(--engraving-gutter) 0 0 var(--engraving-gutter);
 }
 
 .engraving-mount--floral {
-  padding: clamp(1.5rem, 5.4%, 2.1rem) 0 0 clamp(1.5rem, 5.4%, 2.1rem);
+  --engraving-gutter: clamp(1.5rem, 5.4%, 2.1rem);
+  padding: var(--engraving-gutter) 0 0 var(--engraving-gutter);
+}
+
+/*
+  Bleed: bỏ rãnh dọc để thẻ rộng hết cột, rồi đẩy hoạ tiết ra ngoài lề đúng bằng rãnh vừa bỏ.
+  Góc chữ L vì thế vẫn trùng khít góc thẻ như bố cục gốc, chỉ là cả khung lấn ra lề trang.
+*/
+.engraving-mount--bleed {
+  padding-inline: 0;
+}
+
+.engraving-mount--bleed .engraving-mount__ornament {
+  left: calc(-1 * var(--engraving-gutter));
+}
+
+.engraving-mount--bleed.engraving-mount--dragon .engraving-mount__ornament {
+  right: calc(-1 * var(--engraving-gutter));
+  left: auto;
 }
 
 .engraving-mount__ornament--dragon {

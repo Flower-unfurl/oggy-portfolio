@@ -85,21 +85,36 @@ function handleLogoClick() {
 </template>
 
 <style scoped>
+/*
+  Sương mỏng trên trần phòng tranh (plan/06 · v4.3): tối ở mép trên để chữ dễ đọc, tan dần về trong suốt.
+  Lớp làm mờ nằm ở ::before và cũng tan theo mặt nạ, nên không còn mép cắt cứng giữa header và tranh nền.
+*/
 .museum-header {
+  isolation: isolate;
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--surface-bg) 94%, transparent) 0%,
-    color-mix(in oklab, var(--surface-bg) 76%, transparent) 100%
+    color-mix(in oklab, var(--surface-bg) 72%, transparent) 0%,
+    color-mix(in oklab, var(--surface-bg) 38%, transparent) 62%,
+    transparent 100%
   );
-  backdrop-filter: blur(10px);
+}
+
+.museum-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(180deg, black 0%, black 45%, transparent 100%);
+  pointer-events: none;
 }
 
 .header-hairline {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    color-mix(in oklab, var(--surface-border) 85%, transparent) 15%,
-    color-mix(in oklab, var(--surface-border) 85%, transparent) 85%,
+    color-mix(in oklab, var(--surface-border) 45%, transparent) 30%,
+    color-mix(in oklab, var(--surface-border) 45%, transparent) 70%,
     transparent 100%
   );
 }

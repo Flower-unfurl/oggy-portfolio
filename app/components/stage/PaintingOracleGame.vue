@@ -126,13 +126,11 @@ async function copyReflection() {
                   {{ toRoman(idx + 1) }}
                 </span>
 
-                <div class="relative z-10 flex flex-col items-center gap-3">
-                  <span
-                    class="oracle-emblem"
-                    aria-hidden="true"
-                  >✦</span>
-                  <span class="h-px w-12 bg-accent/40" />
-                </div>
+                <!-- Ouroboros: vòng rắn tự nuốt đuôi, nét khắc đồng cổ; vệt sáng theo chuột lướt qua thân rắn -->
+                <span
+                  class="oracle-ouroboros relative z-10"
+                  aria-hidden="true"
+                />
 
                 <span class="relative z-10 font-mono text-[0.65rem] tracking-[0.2em] text-muted uppercase transition-colors group-hover:text-accent">
                   {{ t('oracle.tapHint') }}
@@ -276,10 +274,6 @@ async function copyReflection() {
   color: var(--accent-primary);
 }
 
-.bg-accent\/40 {
-  background-color: color-mix(in oklab, var(--accent-primary) 40%, transparent);
-}
-
 .oracle-slot {
   --mx: 50%;
   --my: 40%;
@@ -342,14 +336,31 @@ async function copyReflection() {
   transform: rotateY(180deg);
 }
 
-.oracle-emblem {
-  font-size: 1.75rem;
-  color: var(--accent-primary);
-  transition: transform 0.5s var(--ease-museum);
+/*
+  Ảnh chỉ là khuôn (nét mực đã tách nền giấy, xem plan/06 · v4.3); màu đồng cổ do CSS tô,
+  nên vệt sáng `--mx/--my` của thẻ cũng ánh lên chính các vảy rắn.
+*/
+.oracle-ouroboros {
+  width: 56%;
+  aspect-ratio: 493 / 516;
+  background:
+    radial-gradient(
+      160px circle at var(--mx) var(--my),
+      var(--color-gilt-light) 0%,
+      transparent 70%
+    ),
+    linear-gradient(150deg, var(--accent-primary), var(--accent-secondary));
+  mask: url('/paintings/processed/ouroboros-mask.webp') center / contain no-repeat;
+  opacity: 0.62;
+  transition:
+    transform 1.6s var(--ease-museum),
+    opacity 0.9s var(--ease-museum);
 }
 
-.oracle-slot:hover .oracle-emblem {
-  transform: scale(1.18);
+.oracle-slot:hover .oracle-ouroboros,
+.oracle-slot:focus-visible .oracle-ouroboros {
+  opacity: 0.95;
+  transform: rotate(12deg);
 }
 
 .oracle-spark {
@@ -394,6 +405,14 @@ async function copyReflection() {
 
   .oracle-spark {
     display: none;
+  }
+
+  .oracle-ouroboros {
+    transition: opacity 0.2s ease;
+  }
+
+  .oracle-slot:hover .oracle-ouroboros {
+    transform: none;
   }
 }
 </style>

@@ -73,6 +73,8 @@
     "switch": "Đổi sắc độ phòng tối"
   },
   "compass": {
+    "wing": "Cánh {numeral}",
+    "bayCount": "Gian {current} / {total}",
     "label": "Thước phân cấp nội dung",
     "prev": "Phần trước",
     "next": "Tiếp theo",
@@ -323,5 +325,12 @@
     "components": "Đồ vật & Khung khắc",
     "specimen": "Dương Phúc Khang — kẻ ngắm thiên nga lướt trên mặt hồ, ước mộng chẳng hề phai.",
     "singleUseNote": "Khung 1 (Baroque) và Khung 2 (Gothic) được dành riêng duy nhất 1 lần ở Tiền sảnh và Phòng Dự án."
+  },
+  "guide": {
+    "eyebrow": "Chỉ dẫn tham quan",
+    "bays": "Cuộn chuột để đi qua từng Gian",
+    "baysTouch": "Vuốt lên để đi qua từng Gian",
+    "wings": "Ở Gian cuối, chạm › để sang Cánh mới",
+    "dismiss": "Đã hiểu"
   }
 }

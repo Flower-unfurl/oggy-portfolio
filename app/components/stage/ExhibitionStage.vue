@@ -19,6 +19,7 @@ const {
 } = useExhibitionStage()
 const { isFloorplanOpen, isCommandOpen } = useMuseumNav()
 const { isDrawerOpen } = useCuratorialDrawer()
+const { isOpen: isGuideOpen } = useWayfindingGuide()
 
 const WHEEL_COOLDOWN_MS = 650
 const SWIPE_THRESHOLD = 48
@@ -32,7 +33,7 @@ const lastWingPath = useState<string>('cartera:last-wing-path', () => '')
 const isBackdropSettling = ref(false)
 
 function isBlocked(): boolean {
-  return isFloorplanOpen.value || isCommandOpen.value || isDrawerOpen.value
+  return isFloorplanOpen.value || isCommandOpen.value || isDrawerOpen.value || isGuideOpen.value
 }
 
 function parseQuerySlide(q: unknown): number {
