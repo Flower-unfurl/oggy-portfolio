@@ -1,0 +1,321 @@
+{
+  "rooms": {
+    "portrait": {
+      "short": "Chân dung",
+      "name": "Hồ sơ & Chân dung",
+      "alt": "About & Portrait",
+      "summary": "Điểm khởi đầu của bảo tàng: Tiền sảnh, triết lý Thiên nga & Chim công, kỹ năng DevOps và 7 chương tự sự."
+    },
+    "stage": {
+      "short": "My Stage",
+      "name": "My Stage",
+      "alt": "Speaker & Community",
+      "summary": "Những sân khấu tôi đứng chia sẻ cùng cộng đồng IT, workshop AWS và kỷ niệm làm diễn giả."
+    },
+    "gallery": {
+      "short": "Hệ thống",
+      "name": "Dự án & Hệ thống",
+      "alt": "Projects & Systems",
+      "summary": "Sơ đồ kiến trúc AWS sống động, tác phẩm chủ lực và hồ sơ kỹ thuật các dự án."
+    },
+    "archive": {
+      "short": "Thư khố",
+      "name": "Thư khố & Liên hệ",
+      "alt": "Notes & Contact",
+      "summary": "Ghi chép kỹ thuật, liên hệ tuyển dụng, tải CV song ngữ và một khoảng dừng bất ngờ ở cuối hành trình."
+    }
+  },
+  "slides": {
+    "portrait": {
+      "hero": "Tiền sảnh",
+      "duality": "Thiên nga & Công",
+      "skills": "Kỹ năng",
+      "chapters": "Chân dung & Tự sự"
+    },
+    "stage": {
+      "manifesto": "Sân khấu",
+      "events": "Sự kiện & Recap"
+    },
+    "gallery": {
+      "topology": "Kiến trúc AWS",
+      "flagship": "Tác phẩm #1",
+      "exhibits": "Bộ sưu tập"
+    },
+    "archive": {
+      "notes": "Ghi chép",
+      "contact": "Liên hệ & CV",
+      "oracle": "Chiêm nghiệm"
+    }
+  },
+  "nav": {
+    "skip": "Bỏ qua tới nội dung",
+    "map": "Sơ đồ",
+    "openMap": "Mở sơ đồ không gian bảo tàng",
+    "command": "Bảng lệnh",
+    "openCommand": "Mở bảng lệnh nhanh",
+    "close": "Đóng",
+    "home": "Về Tiền sảnh",
+    "status": "Sẵn sàng cho vai trò DevOps"
+  },
+  "lang": {
+    "label": "Ngôn ngữ"
+  },
+  "audio": {
+    "play": "Bật nhạc nền",
+    "pause": "Tắt nhạc nền",
+    "unavailable": "Chưa có nhạc",
+    "on": "Nhạc",
+    "off": "Lặng"
+  },
+  "atmosphere": {
+    "light": "Ánh sáng Triển lãm",
+    "dark": "Phòng Tối Chuyên sâu",
+    "switch": "Đổi sắc độ phòng tối"
+  },
+  "compass": {
+    "label": "Thước phân cấp nội dung",
+    "prev": "Phần trước",
+    "next": "Tiếp theo",
+    "nextWing": "Sang cánh",
+    "hint": "Cuộn hoặc chạm mép phải để đi tiếp",
+    "paintingCredit": "Tranh nền: {artist}"
+  },
+  "drawer": {
+    "close": "Đóng bảng đọc",
+    "openFullPage": "Mở liên kết riêng",
+    "storyTitle": "Tự sự qua 7 chương",
+    "storySubtitle": "Hành trình từ những dòng cấu hình lặng lẽ đến tư duy kiến trúc."
+  },
+  "vestibule": {
+    "eyebrow": "Bảo tàng cá nhân · Kỹ thuật & Thi ca",
+    "headlineRole": "Kỹ sư DevOps kiến tạo hạ tầng tĩnh lặng và giao diện giàu cảm xúc.",
+    "enter": "Khám phá My Stage",
+    "openFloorplan": "Mở Sơ đồ",
+    "commandHint": "Cuộn xuống để xem triết lý · Ctrl + K để mở bảng lệnh",
+    "hint": "Mỗi cánh phòng là một lát cắt giữa nghệ thuật cổ điển và kỹ thuật hệ thống.",
+    "paintingAlt": "Chim công trắng đứng bên bàn tĩnh vật với hoa hồng và đầu lâu",
+    "salonEyebrow": "Ẩn dụ cốt lõi · Thiên nga & Chim công",
+    "salonTitle": "Tĩnh lặng dưới mặt hồ, rực rỡ trên sân khấu",
+    "swanTitle": "Thiên nga — Hệ thống vận hành",
+    "swanDesc": "Những dòng Terraform, quy trình CI/CD và cụm ECS chạy bền bỉ phía sau hậu trường, để bề mặt sản phẩm luôn êm ả.",
+    "peacockTitle": "Chim công — Tỏa sáng trước cộng đồng",
+    "peacockDesc": "Khi nội lực đủ sâu, ta bước lên sân khấu chia sẻ tri thức, đóng góp cho cộng đồng và trình diễn trọn vẹn thành quả."
+  },
+  "portrait": {
+    "intro": "Một bức chân dung bằng tư duy vận hành, năng lực đám mây và câu chuyện nghề nghiệp.",
+    "specimenTitle": "Khung chân dung cá nhân",
+    "specimenSubtitle": "Sẵn sàng thay ảnh chân dung thật của OggyKhang",
+    "summaryRole": "Vị trí mục tiêu",
+    "summaryRoleValue": "DevOps / Cloud Engineer",
+    "summaryExp": "Kinh nghiệm thực chiến",
+    "summaryExpValue": "6+ tháng CI/CD & AWS",
+    "summaryValues": "Nguyên tắc",
+    "summaryValuesValue": "Tỉ mỉ · Thận trọng · Dám làm",
+    "storyHeading": "Tự sự qua 7 chương",
+    "storyLead": "Bảy lát cắt ngắn về con đường làm DevOps, những đêm đọc log và lý do tôi kết hợp hạ tầng với nghệ thuật.",
+    "openStory": "Mở toàn bộ Tự sự trong bảng đọc",
+    "skillsEyebrow": "Bộ sưu tập Công cụ",
+    "skillsTitle": "Năng lực Kỹ thuật & Hệ thống"
+  },
+  "stage": {
+    "eyebrow": "II · My Stage · Diễn giả & Cộng đồng",
+    "title": "Bước ra ánh sáng, chia sẻ điều mình tin tưởng",
+    "intro": "Sân khấu không chỉ là nơi trình bày kỹ thuật — đó là nơi những bài học vận hành thực tế được lan tỏa thành giá trị chung cho cộng đồng IT.",
+    "statTalks": "Sự kiện chia sẻ",
+    "statTalksVal": "03+ buổi",
+    "statAudience": "Người tham dự",
+    "statAudienceVal": "260+ lượt",
+    "statFocus": "Chủ đề trọng tâm",
+    "statFocusVal": "AWS · IaC · DevOps",
+    "exploreEvents": "Xem các sự kiện nổi bật",
+    "carouselTitle": "Recap Sự kiện & Chia sẻ Cộng đồng",
+    "openRecap": "Đọc Recap chi tiết",
+    "prevEvent": "Sự kiện trước",
+    "nextEvent": "Sự kiện tiếp theo",
+    "audienceLabel": "Quy mô",
+    "locationLabel": "Địa điểm",
+    "roleLabel": "Vai trò",
+    "slides": "Xem Slide",
+    "video": "Xem Video",
+    "specimenHint": "Ảnh sự kiện sân khấu (mẫu sẵn sàng thay ảnh thật)",
+    "backToStage": "Quay lại II · My Stage",
+    "notFound": "Không tìm thấy bài recap sự kiện này"
+  },
+  "skills": {
+    "cloud": {
+      "title": "Hạ tầng & Đám mây",
+      "note": "Thiết kế VPC đa vùng sẵn sàng, ECS Fargate, RDS Multi-AZ và quản lý trạng thái bằng mã."
+    },
+    "cicd": {
+      "title": "CI/CD & Container",
+      "note": "Tự động hóa kiểm tra, quét bảo mật, đóng gói Docker và triển khai không gián đoạn."
+    },
+    "reliability": {
+      "title": "Vận hành & Quan sát",
+      "note": "Đo lường trước khi tối ưu, ghi chép runbook rõ ràng và giữ drift bằng không."
+    },
+    "web": {
+      "title": "Giao diện & Sáng tạo",
+      "note": "Kết hợp tư duy kỹ thuật hệ thống với nghệ thuật trình diễn web và đồ họa tương tác."
+    }
+  },
+  "architecture": {
+    "eyebrow": "Bản vẽ sống · AWS & CI/CD",
+    "title": "Đường ống từ mã nguồn đến Production",
+    "pause": "Tạm dừng xung",
+    "play": "Chạy xung",
+    "inspectHint": "Chọn một tầng kiến trúc để xem thông số vận hành",
+    "metrics": {
+      "deploy": "Thời gian phát hành",
+      "deployVal": "12 phút",
+      "rollback": "Thời gian quay lui",
+      "rollbackVal": "Dưới 60 giây",
+      "drift": "Sai lệch cấu hình",
+      "driftVal": "0 drift",
+      "rebuild": "Tái tạo môi trường",
+      "rebuildVal": "Dưới 15 phút"
+    },
+    "nodes": {
+      "ci": {
+        "title": "GitHub Actions CI",
+        "tag": "01 · Kiểm chứng",
+        "detail": "Tự động chạy ESLint, Typecheck, unit test và terraform plan trên từng pull request trước khi hợp nhất."
+      },
+      "container": {
+        "title": "Docker + Amazon ECR",
+        "tag": "02 · Đóng gói",
+        "detail": "Build image đa tầng tối ưu dung lượng, quét lỗ hổng bảo mật và gắn tag bất biến theo commit SHA."
+      },
+      "iac": {
+        "title": "Terraform AWS VPC",
+        "tag": "03 · Hạ tầng mã",
+        "detail": "Tách biệt dev, staging, prod với S3 backend và DynamoDB lock; 2 Availability Zones cùng subnet công khai và riêng tư."
+      },
+      "compute": {
+        "title": "Amazon ECS Fargate",
+        "tag": "04 · Thực thi",
+        "detail": "Triển khai Blue/Green không gián đoạn, tự động kiểm tra sức khỏe và sẵn sàng quay lui dưới một phút."
+      },
+      "data": {
+        "title": "RDS & Telemetry",
+        "tag": "05 · Bền vững",
+        "detail": "Cơ sở dữ liệu PostgreSQL Multi-AZ kết nối qua mạng nội bộ riêng tư, nhật ký tập trung tại CloudWatch."
+      }
+    }
+  },
+  "gallery": {
+    "intro": "Mỗi dự án là một hiện vật kỹ thuật — mở ngăn kéo để lật xem cả Câu chuyện lẫn Bản vẽ hạ tầng.",
+    "flagshipBadge": "Tác phẩm chủ lực",
+    "collectionEyebrow": "Bộ sưu tập Hiện vật Kỹ thuật",
+    "collectionTitle": "Các dự án tiêu biểu & Thông số",
+    "viewExhibition": "Carousel Hiện vật",
+    "viewMatrix": "Bảng Thông số",
+    "year": "Năm",
+    "medium": "Chất liệu",
+    "role": "Vai trò",
+    "dimensions": "Quy mô",
+    "view": "Mở Bản vẽ & Chi tiết",
+    "back": "Trở lại Dự án & Hệ thống",
+    "repo": "Mã nguồn",
+    "demo": "Bản chạy thử",
+    "canvas": "Mặt tranh · Câu chuyện",
+    "blueprint": "Bản vẽ · Kiến trúc",
+    "flipToBlueprint": "Lật sang bản vẽ kỹ thuật",
+    "flipToCanvas": "Lật về câu chuyện",
+    "pending": "Tác phẩm đang được hoàn thiện",
+    "videoLabel": "Video trình diễn: {title}",
+    "notFound": "Không tìm thấy tác phẩm này",
+    "matrixColWork": "Tác phẩm",
+    "matrixColStack": "Công nghệ",
+    "matrixColScale": "Quy mô",
+    "matrixColAction": "Khám phá"
+  },
+  "oracle": {
+    "eyebrow": "Phòng Chiêm Nghiệm · Trò chơi Cuối hành trình",
+    "title": "Chọn một khung tranh đang úp mặt",
+    "subtitle": "Lật mở một kiệt tác ngẫu nhiên để đọc lời phân tích hội họa ngắn và một câu chiêm nghiệm dành riêng cho bạn.",
+    "cardLabel": "Khung bí ẩn {numeral}",
+    "tapHint": "Chạm để lật khung",
+    "artLabel": "Góc nhìn hội họa",
+    "lifeLabel": "Chiêm nghiệm đời người",
+    "pickAnother": "Chọn khung tranh khác",
+    "copyQuote": "Sao chép câu chiêm nghiệm",
+    "copiedQuote": "Đã sao chép!"
+  },
+  "particle": {
+    "scatter": "Tách hạt",
+    "assemble": "Tụ tranh",
+    "hint": "Di chuột nhẹ để khuấy sắc tố"
+  },
+  "specimen": {
+    "portraitTag": "Khung mẫu · Chân dung",
+    "videoTag": "Khung mẫu · Video Demo",
+    "screenshotTag": "Khung mẫu · Ảnh sự kiện / UI",
+    "portraitNote": "Vị trí đặt ảnh chân dung thật của bạn",
+    "videoNote": "Vị trí gắn video trình diễn hệ thống",
+    "screenshotNote": "Vị trí đặt ảnh sân khấu hoặc giao diện thực tế"
+  },
+  "floorplan": {
+    "eyebrow": "Kiến trúc Bảo tàng",
+    "title": "Sơ đồ 4 Cánh Triển lãm",
+    "subtitle": "Di chuột hoặc chọn một cánh trên mặt bằng để xem trước và bước vào.",
+    "courtyard": "Sân Thiên nga & Công",
+    "enterWing": "Bước vào cánh này",
+    "lightWing": "Cánh Triển lãm",
+    "darkWing": "Phòng Tối Kỹ thuật",
+    "current": "Đang đứng tại đây"
+  },
+  "command": {
+    "placeholder": "Tìm cánh, dự án, sự kiện My Stage, CV hoặc trò chơi lật tranh...",
+    "empty": "Không tìm thấy kết quả phù hợp.",
+    "groupRooms": "Cánh Bảo tàng",
+    "groupWorks": "Dự án Kỹ thuật",
+    "groupActions": "Thao tác cho Nhà tuyển dụng & Điều khiển",
+    "copyEmail": "Sao chép Email liên hệ",
+    "copied": "Đã sao chép email!",
+    "downloadCvVi": "Tải CV Tiếng Việt (PDF)",
+    "downloadCvEn": "Tải CV Tiếng Anh (PDF)",
+    "openFloorplan": "Mở Sơ đồ Bảo tàng",
+    "openOracle": "Chơi lật khung tranh chiêm nghiệm",
+    "toggleAudio": "Bật / Tắt Nhạc nền",
+    "toggleLocale": "Chuyển sang Tiếng Anh",
+    "toggleAtmosphere": "Đổi sắc độ phòng tối",
+    "escHint": "ESC để đóng"
+  },
+  "journal": {
+    "intro": "Những ghi chép kỹ thuật viết giữa các lần triển khai và chiêm nghiệm về cái đẹp.",
+    "empty": "Thư khố còn trống. Những trang đầu tiên đang được viết.",
+    "read": "Đọc trong bảng đọc",
+    "back": "Trở lại Thư khố & Liên hệ",
+    "backToExhibit": "Trở lại Thư khố",
+    "readingRoom": "Phòng đọc"
+  },
+  "correspondence": {
+    "intro": "Nếu câu chuyện hạ tầng hoặc mỹ học của bảo tàng này chạm đến bạn, hãy kết nối với tôi.",
+    "salutation": "Gửi người lữ khách và nhà tuyển dụng,",
+    "letter": "Cảm ơn bạn đã dành thời gian tham quan bảo tàng cá nhân của tôi. Tôi luôn sẵn lòng trao đổi về cơ hội DevOps / Cloud Engineer, các dự án cần độ tin cậy cao, hoặc lời mời chia sẻ cộng đồng.",
+    "signoff": "Trân trọng,",
+    "write": "Gửi Email trực tiếp",
+    "copyEmail": "Sao chép địa chỉ",
+    "copiedEmail": "Đã sao chép!",
+    "elsewhere": "Kênh kết nối",
+    "cv": "Hồ sơ năng lực (CV)",
+    "cvVi": "Tải CV tiếng Việt",
+    "cvEn": "Tải CV tiếng Anh",
+    "paintingAlt": "Đôi tay vươn lên giữa bầy thiên nga trắng"
+  },
+  "error": {
+    "title": "Căn phòng này không tồn tại",
+    "body": "Có lẽ hiện vật đã được chuyển sang cánh khác, hoặc cánh cửa này chưa từng mở.",
+    "back": "Trở về Tiền sảnh"
+  },
+  "atelier": {
+    "title": "Xưởng vẽ",
+    "intro": "Nơi kiểm thử kiểu chữ, bảng màu Obsidian, khung khắc và hiện vật mẫu.",
+    "fonts": "Kiểu chữ",
+    "colors": "Bảng màu",
+    "components": "Đồ vật & Khung khắc",
+    "specimen": "Dương Phúc Khang — kẻ ngắm thiên nga lướt trên mặt hồ, ước mộng chẳng hề phai.",
+    "singleUseNote": "Khung 1 (Baroque) và Khung 2 (Gothic) được dành riêng duy nhất 1 lần ở Tiền sảnh và Phòng Dự án."
+  }
+}

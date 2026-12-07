@@ -1,0 +1,321 @@
+{
+  "rooms": {
+    "portrait": {
+      "short": "Portrait",
+      "name": "About & Portrait",
+      "alt": "Hồ sơ & Chân dung",
+      "summary": "The museum entrance: Hero portrait, Swan & Peacock ethos, DevOps engineering matrix, and seven chapters."
+    },
+    "stage": {
+      "short": "My Stage",
+      "name": "My Stage",
+      "alt": "Diễn giả & Cộng đồng",
+      "summary": "Community stages, AWS workshops, and tech talks where I step into the light to share."
+    },
+    "gallery": {
+      "short": "Systems",
+      "name": "Projects & Systems",
+      "alt": "Dự án & Hệ thống",
+      "summary": "Live AWS architecture topology, flagship masterpiece, and engineering blueprints."
+    },
+    "archive": {
+      "short": "Archive",
+      "name": "Archive & Contact",
+      "alt": "Thư khố & Liên hệ",
+      "summary": "Engineering notes, recruiter contact, bilingual CV downloads, and a quiet closing reflection."
+    }
+  },
+  "slides": {
+    "portrait": {
+      "hero": "Vestibule",
+      "duality": "Swan & Peacock",
+      "skills": "Skills",
+      "chapters": "Portrait & Story"
+    },
+    "stage": {
+      "manifesto": "The Stage",
+      "events": "Talks & Recaps"
+    },
+    "gallery": {
+      "topology": "AWS Topology",
+      "flagship": "Flagship #1",
+      "exhibits": "Collection"
+    },
+    "archive": {
+      "notes": "Notes",
+      "contact": "Contact & CV",
+      "oracle": "Oracle"
+    }
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "map": "Floorplan",
+    "openMap": "Open interactive museum floorplan",
+    "command": "Command",
+    "openCommand": "Open quick command palette",
+    "close": "Close",
+    "home": "Return to Vestibule",
+    "status": "Open to DevOps Roles"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "audio": {
+    "play": "Play ambient music",
+    "pause": "Pause ambient music",
+    "unavailable": "No music yet",
+    "on": "Music",
+    "off": "Silence"
+  },
+  "atmosphere": {
+    "light": "Obsidian Gallery",
+    "dark": "Deep Sanctum",
+    "switch": "Shift gallery depth"
+  },
+  "compass": {
+    "label": "Exhibition hierarchy rail",
+    "prev": "Previous",
+    "next": "Next",
+    "nextWing": "Next wing",
+    "hint": "Scroll or tap right edge to continue",
+    "paintingCredit": "Backdrop: {artist}"
+  },
+  "drawer": {
+    "close": "Close reading drawer",
+    "openFullPage": "Open standalone link",
+    "storyTitle": "Seven Chapters of Craft",
+    "storySubtitle": "A quiet chronicle from midnight logs to cloud architecture."
+  },
+  "vestibule": {
+    "eyebrow": "Personal Museum · Engineering & Poetics",
+    "headlineRole": "DevOps Engineer crafting quiet cloud infrastructure and expressive interfaces.",
+    "enter": "Explore My Stage",
+    "openFloorplan": "Floorplan",
+    "commandHint": "Scroll for philosophy · Ctrl + K for quick commands",
+    "hint": "Every wing bridges classical stillness with resilient systems engineering.",
+    "paintingAlt": "A white peacock beside a still-life table with roses and a skull",
+    "salonEyebrow": "Core Metaphor · The Swan & The Peacock",
+    "salonTitle": "Serene beneath the water, radiant on stage",
+    "swanTitle": "The Swan — Systems Beneath",
+    "swanDesc": "Terraform modules, immutable Docker builds, and ECS services running reliably out of sight so products glide effortlessly.",
+    "peacockTitle": "The Peacock — Voice on Stage",
+    "peacockDesc": "Once foundations stand firm, I step into the light to share practical DevOps lessons and inspire the tech community."
+  },
+  "portrait": {
+    "intro": "A portrait drawn through operational discipline, cloud engineering craft, and personal story.",
+    "specimenTitle": "Personal Portrait Plate",
+    "specimenSubtitle": "Ready for OggyKhang real portrait photograph",
+    "summaryRole": "Target Role",
+    "summaryRoleValue": "DevOps / Cloud Engineer",
+    "summaryExp": "Hands-on Focus",
+    "summaryExpValue": "6+ months CI/CD & AWS",
+    "summaryValues": "Ethos",
+    "summaryValuesValue": "Meticulous · Cautious · Bold",
+    "storyHeading": "Seven Chapters of Craft",
+    "storyLead": "Seven short reflections on DevOps practice, midnight logs, and why infrastructure belongs alongside classical art.",
+    "openStory": "Read Full Biography in Drawer",
+    "skillsEyebrow": "Technical Inventory",
+    "skillsTitle": "Engineering & Infrastructure Matrix"
+  },
+  "stage": {
+    "eyebrow": "II · My Stage · Speaker & Community",
+    "title": "Stepping into the light to share what endures",
+    "intro": "A stage is more than slides — it is where real production lessons become shared clarity for engineers and builders.",
+    "statTalks": "Community talks",
+    "statTalksVal": "03+ sessions",
+    "statAudience": "Attendees reached",
+    "statAudienceVal": "260+ peers",
+    "statFocus": "Core themes",
+    "statFocusVal": "AWS · IaC · DevOps",
+    "exploreEvents": "Browse Stage Recaps",
+    "carouselTitle": "Speaking Events & Community Recaps",
+    "openRecap": "Open Full Recap",
+    "prevEvent": "Previous event",
+    "nextEvent": "Next event",
+    "audienceLabel": "Audience",
+    "locationLabel": "Venue",
+    "roleLabel": "Role",
+    "slides": "View Slides",
+    "video": "Watch Video",
+    "specimenHint": "Stage event photograph slot (ready for your real photo)",
+    "backToStage": "Back to II · My Stage",
+    "notFound": "Stage recap not found"
+  },
+  "skills": {
+    "cloud": {
+      "title": "Cloud & Infrastructure",
+      "note": "Multi-AZ VPC design, ECS Fargate, Multi-AZ RDS, and reproducible state management."
+    },
+    "cicd": {
+      "title": "CI/CD & Containers",
+      "note": "Automated verification, vulnerability scanning, containerization, and zero-downtime releases."
+    },
+    "reliability": {
+      "title": "Operations & Reliability",
+      "note": "Measure before optimizing, clear runbooks, and strict zero-drift production discipline."
+    },
+    "web": {
+      "title": "Frontend & Creative Tech",
+      "note": "Blending systems precision with expressive typography, particle graphics, and motion."
+    }
+  },
+  "architecture": {
+    "eyebrow": "Live Blueprint · AWS & CI/CD",
+    "title": "Pipeline from Pull Request to Production",
+    "pause": "Pause pulse",
+    "play": "Resume pulse",
+    "inspectHint": "Select any architectural node to inspect operational metrics",
+    "metrics": {
+      "deploy": "Release lead time",
+      "deployVal": "12 minutes",
+      "rollback": "Rollback window",
+      "rollbackVal": "Under 60s",
+      "drift": "Config drift",
+      "driftVal": "0 drift",
+      "rebuild": "Full rebuild",
+      "rebuildVal": "Under 15m"
+    },
+    "nodes": {
+      "ci": {
+        "title": "GitHub Actions CI",
+        "tag": "01 · Verify",
+        "detail": "Automated lint, strict typecheck, unit tests, and terraform plan validation on every pull request."
+      },
+      "container": {
+        "title": "Docker + Amazon ECR",
+        "tag": "02 · Package",
+        "detail": "Multi-stage container builds with minimal attack surface, vulnerability scanning, and SHA-immutable tags."
+      },
+      "iac": {
+        "title": "Terraform AWS VPC",
+        "tag": "03 · Provision",
+        "detail": "Isolated dev, staging, and prod workspaces with S3 state, DynamoDB locking, and 2-AZ public/private subnets."
+      },
+      "compute": {
+        "title": "Amazon ECS Fargate",
+        "tag": "04 · Execute",
+        "detail": "Zero-downtime Blue/Green task deployments with automated health probes and sub-minute rollback."
+      },
+      "data": {
+        "title": "RDS & Telemetry",
+        "tag": "05 · Persist",
+        "detail": "Multi-AZ PostgreSQL isolated inside private subnets with centralized CloudWatch observability."
+      }
+    }
+  },
+  "gallery": {
+    "intro": "Each project is an engineering artifact — open its drawer to flip between Story and Technical Blueprint.",
+    "flagshipBadge": "Flagship Exhibit",
+    "collectionEyebrow": "Engineering Artifacts",
+    "collectionTitle": "Selected Works & Specifications",
+    "viewExhibition": "Exhibit Carousel",
+    "viewMatrix": "Spec Matrix",
+    "year": "Year",
+    "medium": "Medium",
+    "role": "Role",
+    "dimensions": "Scale",
+    "view": "Open Blueprint & Story",
+    "back": "Back to Projects & Systems",
+    "repo": "Source",
+    "demo": "Live demo",
+    "canvas": "Canvas · Story",
+    "blueprint": "Blueprint · Architecture",
+    "flipToBlueprint": "Turn to the technical blueprint",
+    "flipToCanvas": "Turn back to the story",
+    "pending": "This work is still being curated",
+    "videoLabel": "Demo video: {title}",
+    "notFound": "This work could not be found",
+    "matrixColWork": "Exhibit",
+    "matrixColStack": "Stack",
+    "matrixColScale": "Scale",
+    "matrixColAction": "Inspect"
+  },
+  "oracle": {
+    "eyebrow": "Gallery Oracle · Closing Reflection",
+    "title": "Choose a face-down frame",
+    "subtitle": "Turn over one of the museum frames to reveal a painting, a brief curatorial note, and a reflection on life and craft.",
+    "cardLabel": "Mystery Frame {numeral}",
+    "tapHint": "Click to reveal",
+    "artLabel": "On the Painting",
+    "lifeLabel": "Life Reflection",
+    "pickAnother": "Draw another frame",
+    "copyQuote": "Copy reflection",
+    "copiedQuote": "Copied!"
+  },
+  "particle": {
+    "scatter": "Scatter shards",
+    "assemble": "Assemble painting",
+    "hint": "Move pointer gently across pigment"
+  },
+  "specimen": {
+    "portraitTag": "Specimen · Portrait",
+    "videoTag": "Specimen · Demo Video",
+    "screenshotTag": "Specimen · Stage / UI",
+    "portraitNote": "Slot ready for your real personal portrait",
+    "videoNote": "Slot ready for your system walkthrough video",
+    "screenshotNote": "Slot ready for stage photograph or UI capture"
+  },
+  "floorplan": {
+    "eyebrow": "Museum Architecture",
+    "title": "Spatial 4-Wing Floorplan",
+    "subtitle": "Hover or focus any wing on the plan to preview its collection and step inside.",
+    "courtyard": "Swan & Peacock Courtyard",
+    "enterWing": "Enter this wing",
+    "lightWing": "Gallery Wing",
+    "darkWing": "Deep Sanctum",
+    "current": "You are here"
+  },
+  "command": {
+    "placeholder": "Jump to wing, My Stage talk, project, CV, or Oracle game...",
+    "empty": "No matching rooms or commands found.",
+    "groupRooms": "Museum Wings",
+    "groupWorks": "Engineering Exhibits",
+    "groupActions": "Recruiter Actions & Controls",
+    "copyEmail": "Copy Contact Email",
+    "copied": "Email copied!",
+    "downloadCvVi": "Download Vietnamese CV (PDF)",
+    "downloadCvEn": "Download English CV (PDF)",
+    "openFloorplan": "Open Spatial Floorplan",
+    "openOracle": "Play Painting Oracle Game",
+    "toggleAudio": "Toggle Ambient Music",
+    "toggleLocale": "Switch to Vietnamese",
+    "toggleAtmosphere": "Shift gallery depth",
+    "escHint": "ESC to close"
+  },
+  "journal": {
+    "intro": "Technical field notes written between deployments and reflections on craft.",
+    "empty": "The archive is still empty. The first pages are being written.",
+    "read": "Read in Drawer",
+    "back": "Back to Archive & Contact",
+    "backToExhibit": "Back to Archive",
+    "readingRoom": "Reading room"
+  },
+  "correspondence": {
+    "intro": "If these systems, talks, or aesthetics resonate with your team, let us connect.",
+    "salutation": "Dear traveller and recruiter,",
+    "letter": "Thank you for walking through my personal museum. I am always glad to discuss DevOps or Cloud Engineering roles, infrastructure projects demanding precision, or community speaking invitations.",
+    "signoff": "Sincerely,",
+    "write": "Send Direct Email",
+    "copyEmail": "Copy address",
+    "copiedEmail": "Copied!",
+    "elsewhere": "Engineering Profiles",
+    "cv": "Curriculum Vitae",
+    "cvVi": "Download Vietnamese CV",
+    "cvEn": "Download English CV",
+    "paintingAlt": "Hands reaching up among white swans"
+  },
+  "error": {
+    "title": "This wing does not exist",
+    "body": "Perhaps the exhibit was moved to another gallery, or this door was never opened.",
+    "back": "Return to Vestibule"
+  },
+  "atelier": {
+    "title": "The Atelier",
+    "intro": "Typeface, Obsidian palette, engraving frames, and specimen verification lab.",
+    "fonts": "Typefaces",
+    "colors": "Palette",
+    "components": "Objects & Frames",
+    "specimen": "Dương Phúc Khang — kẻ ngắm thiên nga lướt trên mặt hồ, ước mộng chẳng hề phai.",
+    "singleUseNote": "Frame 1 (Baroque) and Frame 2 (Gothic) are strictly reserved for single use in the Vestibule Hero and Projects Flagship."
+  }
+}

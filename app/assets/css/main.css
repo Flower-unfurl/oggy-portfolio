@@ -1,0 +1,521 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — nguồn duy nhất của màu và font (rule/02, rule/03)
+   Đồng nhất toàn bảo tàng theo bảng màu Dark Obsidian Gallery.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Dark Obsidian Gallery (Bảng màu chủ đạo toàn site) */
+  --color-obsidian: #0d1117;
+  --color-abyss: #080b10;
+  --color-slate-gallery: #141b24;
+  --color-slate-elevated: #19222e;
+  --color-slate-border: #263242;
+
+  --color-ivory: #f2ece1;
+  --color-alabaster: #d8cfc0;
+  --color-pewter: #9ba6b5;
+  --color-mist: #6d7888;
+
+  /* Điểm nhấn vàng đồng cổ & tín hiệu kỹ thuật */
+  --color-brass: #d6b067;
+  --color-gilt-light: #e3c483;
+  --color-gilt: #b58d46;
+  --color-gilt-deep: #8b6629;
+  --color-cyan-trace: #7ac4e0;
+  --color-emerald-live: #5ec29a;
+
+  /* Bản vẽ kỹ thuật & nhấn phụ */
+  --color-blueprint: #0b1829;
+  --color-blueprint-line: #8cb4d4;
+  --color-swan: #f7f3eb;
+  --color-peacock: #2b7a78;
+  --color-sapphire: #2d5f99;
+  --color-velvet: #8e353d;
+
+  /* Font */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-verse: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Chuyển động */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------
+   Semantic Dark Gallery tokens — đồng nhất toàn bộ các cánh bảo tàng
+   ------------------------------------------------------------------ */
+:root,
+[data-atmosphere="dark"],
+[data-atmosphere="gallery"] {
+  color-scheme: dark;
+  --surface-bg: var(--color-obsidian);
+  --surface-elevated: var(--color-slate-gallery);
+  --surface-card: color-mix(in oklab, var(--color-slate-gallery) 84%, transparent);
+  --surface-border: var(--color-slate-border);
+  --surface-glass: color-mix(in oklab, var(--color-obsidian) 92%, transparent);
+
+  --text-primary: var(--color-ivory);
+  --text-body: var(--color-alabaster);
+  --text-muted: var(--color-pewter);
+  --text-subtle: var(--color-mist);
+
+  --accent-primary: var(--color-brass);
+  --accent-secondary: var(--color-gilt-light);
+  --accent-soft: color-mix(in oklab, var(--color-brass) 14%, transparent);
+  --accent-on: var(--color-obsidian);
+  --accent-tech: var(--color-cyan-trace);
+  --accent-live: var(--color-emerald-live);
+
+  /* Đảo mực khắc sepia sang ánh ngà vàng đồng cổ trên nền obsidian. */
+  --frame-filter: invert(0.92) sepia(0.32) saturate(0.85) hue-rotate(355deg) brightness(0.96);
+  --shadow-museum: 0 28px 60px -26px rgb(0 0 0 / 0.72);
+}
+
+/* Biến thể chiều sâu nhẹ cho phòng kỹ thuật/triển lãm sâu hơn một nấc */
+[data-atmosphere="sanctum"] {
+  --surface-bg: var(--color-abyss);
+  --surface-elevated: var(--color-slate-gallery);
+  --surface-card: color-mix(in oklab, var(--color-slate-gallery) 88%, transparent);
+  --surface-glass: color-mix(in oklab, var(--color-abyss) 94%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Base & Smooth Tonal Transition
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background-color: var(--surface-bg);
+    transition: background-color 1s var(--ease-museum);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 1s var(--ease-museum),
+      color 0.8s var(--ease-museum);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent-primary) 28%, transparent);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+}
+
+.atmosphere-surface {
+  transition:
+    background-color 1s var(--ease-museum),
+    color 0.8s var(--ease-museum),
+    border-color 0.8s var(--ease-museum),
+    box-shadow 1s var(--ease-museum);
+}
+
+/* ------------------------------------------------------------------
+   Utilities dùng chung
+   ------------------------------------------------------------------ */
+@utility gilt-text {
+  background-image: linear-gradient(
+    105deg,
+    var(--accent-primary) 0%,
+    var(--color-gilt-light) 48%,
+    var(--accent-primary) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility vintage-paper {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-museum);
+}
+
+@utility vintage-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid color-mix(in oklab, var(--accent-primary) 62%, transparent);
+  background-color: color-mix(in oklab, var(--surface-bg) 55%, transparent);
+  color: var(--accent-primary);
+  transition:
+    background-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    transform 150ms var(--ease-ui);
+
+  &:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary);
+    color: var(--accent-on);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@utility museum-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--accent-primary);
+  background-color: var(--accent-primary);
+  color: var(--accent-on);
+  transition:
+    background-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    transform 150ms var(--ease-ui),
+    opacity 150ms var(--ease-ui);
+
+  &:hover {
+    background-color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@utility museum-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-primary);
+  transition: color 150ms var(--ease-ui);
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 1px;
+    background-color: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-museum);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Prose: chữ sinh ra từ Markdown
+   ------------------------------------------------------------------ */
+@layer components {
+  .prose-museum {
+    max-width: 65ch;
+    color: var(--text-body);
+  }
+
+  .prose-museum > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose-museum h2 {
+    margin-top: 2.2em;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  .prose-museum h3 {
+    margin-top: 1.8em;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--accent-primary);
+  }
+
+  .prose-museum a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent-primary) 50%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s var(--ease-museum);
+  }
+
+  .prose-museum a:hover {
+    text-decoration-color: var(--accent-primary);
+  }
+
+  .prose-museum strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .prose-museum em {
+    font-family: var(--font-verse);
+    font-size: 1.15em;
+  }
+
+  .prose-museum ul,
+  .prose-museum ol {
+    padding-left: 1.5em;
+  }
+
+  .prose-museum ul {
+    list-style: none;
+  }
+
+  .prose-museum ul > li {
+    position: relative;
+  }
+
+  .prose-museum ul > li::before {
+    content: "❧";
+    position: absolute;
+    left: -1.5em;
+    color: var(--accent-primary);
+  }
+
+  .prose-museum ol {
+    list-style: upper-roman;
+  }
+
+  .prose-museum ol > li::marker {
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+  }
+
+  .prose-museum blockquote {
+    border-left: 1px solid var(--accent-primary);
+    padding-left: 1.5em;
+    font-family: var(--font-verse);
+    font-style: italic;
+    font-size: 1.35em;
+    color: var(--text-primary);
+  }
+
+  .prose-museum code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--accent-primary);
+  }
+
+  .prose-museum pre {
+    overflow-x: auto;
+    border: 1px solid var(--surface-border);
+    background-color: var(--surface-elevated);
+    padding: 1.25em;
+    font-size: 0.9rem;
+  }
+
+  .prose-museum pre code {
+    color: var(--text-primary);
+  }
+
+  .prose-museum hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    margin-block: 3em;
+  }
+
+  .prose-museum img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.25rem;
+    margin-block: 1.5em 0.5em;
+  }
+
+  /* Bố cục đọc thoáng rộng cho trang recap /stage/[slug] (không gói trong card) */
+  .stage-article-prose {
+    max-width: none;
+  }
+
+  .stage-article-prose > p,
+  .stage-article-prose > ul,
+  .stage-article-prose > ol,
+  .stage-article-prose > blockquote,
+  .stage-article-prose > h2,
+  .stage-article-prose > h3,
+  .stage-article-prose > pre {
+    max-width: 72ch;
+  }
+
+  .stage-article-prose > p:has(> img),
+  .stage-article-prose > table {
+    max-width: none;
+  }
+
+  .stage-article-prose > table {
+    display: block;
+    overflow-x: auto;
+    margin-block: 2em;
+  }
+
+  .prose-museum table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .prose-museum th,
+  .prose-museum td {
+    border-bottom: 1px solid var(--surface-border);
+    padding: 0.65em 0.85em;
+    text-align: left;
+  }
+
+  .prose-museum th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Mặt Bản vẽ kỹ thuật */
+  .prose-blueprint {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--color-blueprint-line);
+  }
+
+  .prose-blueprint h2,
+  .prose-blueprint h3 {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-swan);
+  }
+
+  .prose-blueprint strong,
+  .prose-blueprint code {
+    color: var(--color-swan);
+  }
+
+  .prose-blueprint ul > li::before {
+    content: "▸";
+    color: var(--color-blueprint-line);
+  }
+
+  .prose-blueprint pre {
+    border-color: color-mix(in oklab, var(--color-blueprint-line) 35%, transparent);
+    background-color: color-mix(in oklab, var(--color-blueprint) 70%, black);
+  }
+
+  .prose-blueprint th,
+  .prose-blueprint td {
+    border-color: color-mix(in oklab, var(--color-blueprint-line) 30%, transparent);
+  }
+
+  .prose-blueprint th {
+    color: var(--color-blueprint-line);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Chuyển phòng (rule/06)
+   ------------------------------------------------------------------ */
+.room-enter-active,
+.room-leave-active {
+  transition: opacity 0.55s var(--ease-museum);
+}
+
+.room-enter-from,
+.room-leave-to {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------
+   Contemplative Vintage Motion Utilities (Mask Reveal & Hairline Draw)
+   ------------------------------------------------------------------ */
+.mask-reveal {
+  animation: mask-rise 0.78s var(--ease-museum) both;
+}
+
+.hairline-draw {
+  transform-origin: left;
+  animation: line-draw 0.9s var(--ease-museum) 0.12s both;
+}
+
+@keyframes mask-rise {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 28% 0);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .atmosphere-surface {
+    transition-duration: 0.2s;
+  }
+
+  .room-enter-active,
+  .room-leave-active {
+    transition-duration: 0.2s;
+  }
+
+  .mask-reveal,
+  .hairline-draw {
+    animation: none;
+  }
+}
