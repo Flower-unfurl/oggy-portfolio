@@ -79,6 +79,7 @@ const storyData = computed(() => (payload.value?.kind === 'story' ? payload.valu
               :title="String(workData.title ?? '')"
               :src="typeof workData.video === 'string' ? workData.video : undefined"
               :poster="typeof workData.poster === 'string' ? workData.poster : undefined"
+              :variant="getGalleryWorkFrame(Number(workData.order ?? 1) - 1)"
               slot-id="drawer-work-video"
             />
 
@@ -262,5 +263,13 @@ const storyData = computed(() => (payload.value?.kind === 'story' ? payload.valu
 .drawer-backdrop-enter-from .drawer-panel,
 .drawer-backdrop-leave-to .drawer-panel {
   transform: translateX(100%);
+}
+
+.drawer-panel :deep(.codex-stage) {
+  padding-inline: 0;
+}
+
+.drawer-panel :deep(.codex-bar) {
+  top: 0;
 }
 </style>

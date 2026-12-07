@@ -38,7 +38,7 @@
     },
     "gallery": {
       "topology": "Kiến trúc AWS",
-      "flagship": "Tác phẩm #1",
+      "flagship": "Dự án nổi bật",
       "exhibits": "Bộ sưu tập"
     },
     "archive": {
@@ -206,9 +206,15 @@
   "gallery": {
     "intro": "Mỗi dự án là một hiện vật kỹ thuật — mở ngăn kéo để lật xem cả Câu chuyện lẫn Bản vẽ hạ tầng.",
     "flagshipBadge": "Tác phẩm chủ lực",
+    "showcaseEyebrow": "3 Dự án Tiêu biểu",
+    "showcaseTitle": "Phòng trưng bày Dự án",
+    "prevWork": "Dự án trước",
+    "nextWork": "Dự án tiếp theo",
+    "openDetail": "Xem chi tiết dự án",
+    "quickPreview": "Xem nhanh Bản vẽ",
     "collectionEyebrow": "Bộ sưu tập Hiện vật Kỹ thuật",
     "collectionTitle": "Các dự án tiêu biểu & Thông số",
-    "viewExhibition": "Carousel Hiện vật",
+    "viewExhibition": "Trưng bày",
     "viewMatrix": "Bảng Thông số",
     "year": "Năm",
     "medium": "Chất liệu",

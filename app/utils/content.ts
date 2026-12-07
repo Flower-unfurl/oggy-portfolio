@@ -1,8 +1,8 @@
 export type ContentLocale = 'vi' | 'en'
 
-type LocalizedBase = 'about' | 'stages' | 'works' | 'journal'
+type LocalizedBase = 'about' | 'stages' | 'gallery' | 'journal'
 
-/** Tên collection theo ngôn ngữ, ví dụ ('works', 'en') -> 'works_en'. */
+/** Tên collection theo ngôn ngữ, ví dụ ('gallery', 'en') -> 'gallery_en'. */
 export function localeCollection<B extends LocalizedBase>(base: B, locale: string) {
   const safeLocale: ContentLocale = locale === 'en' ? 'en' : 'vi'
   return `${base}_${safeLocale}` as `${B}_${ContentLocale}`

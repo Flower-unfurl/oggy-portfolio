@@ -22,8 +22,8 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const emailCopied = ref(false)
 
 const { data: works } = await useAsyncData(
-  () => `cmd-works-${locale.value}`,
-  () => queryCollection(localeCollection('works', locale.value)).order('order', 'ASC').all(),
+  () => `cmd-gallery-${locale.value}`,
+  () => queryCollection(localeCollection('gallery', locale.value)).order('order', 'ASC').all(),
 )
 
 const { data: stages } = await useAsyncData(

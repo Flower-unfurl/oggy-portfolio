@@ -109,9 +109,8 @@ export const BACKDROPS: Record<RoomKey, Backdrop> = {
     tone: 'warm',
     veilSide: 'right',
     panTrack: [
-      { x: -3.5, y: 3.2, scale: 1.15 },
-      { x: 1.0, y: -0.8, scale: 1.17 },
-      { x: 3.8, y: -4.0, scale: 1.2 },
+      { x: -3.2, y: 2.8, scale: 1.15 },
+      { x: 3.4, y: -3.2, scale: 1.19 },
     ],
   },
   archive: {

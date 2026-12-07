@@ -248,15 +248,13 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="mx-auto w-full max-w-[310px] sm:max-w-[360px]">
-          <EngravingFrame
-            variant="rose"
-            aspect="1 / 1"
-          >
+        <div class="mx-auto w-full max-w-[300px] sm:max-w-[345px]">
+          <!-- Khung Gothic 2.webp: SỬ DỤNG DUY NHẤT 1 LẦN TRÊN TOÀN BỘ WEBSITE -->
+          <EngravingFrame variant="gothic">
             <ParticleCanvas
               :src="PAINTINGS['swan-hands'].src"
               :alt="t('correspondence.paintingAlt')"
-              :aspect="1"
+              :aspect="0.68"
               mode="load"
             />
           </EngravingFrame>

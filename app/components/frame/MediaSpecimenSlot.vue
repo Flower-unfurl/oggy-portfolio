@@ -16,6 +16,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { t } = useI18n()
 
+const embedUrl = computed(() => (props.kind === 'video' ? youtubeEmbedUrl(props.src) : undefined))
+
 const tagKey = computed(() => {
   if (props.kind === 'portrait') return 'specimen.portraitTag'
   if (props.kind === 'video') return 'specimen.videoTag'
@@ -42,8 +44,19 @@ const fallbackBg = computed(() => {
     :style="{ aspectRatio: aspect }"
     :data-specimen-slot="slotId"
   >
+    <iframe
+      v-if="embedUrl"
+      class="size-full border-0"
+      :src="embedUrl"
+      :title="label"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    />
+
     <video
-      v-if="kind === 'video' && src"
+      v-else-if="kind === 'video' && src"
       class="size-full object-cover"
       controls
       playsinline

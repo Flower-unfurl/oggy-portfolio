@@ -1,23 +1,46 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const { setAtmosphere } = useAtmosphere()
 const { openDrawer } = useCuratorialDrawer()
+const { triggerStageTransition } = useStagePixelTransition()
 
 const viewMode = ref<'exhibition' | 'matrix'>('exhibition')
 
 const { data: works } = await useAsyncData(
-  () => `works-${locale.value}`,
-  () => queryCollection(localeCollection('works', locale.value)).order('order', 'ASC').all(),
+  () => `gallery-${locale.value}`,
+  () => queryCollection(localeCollection('gallery', locale.value)).order('order', 'ASC').all(),
 )
 
 const slides = computed(() => [
   { id: 'topology', label: t('slides.gallery.topology') },
   { id: 'flagship', label: t('slides.gallery.flagship') },
-  { id: 'exhibits', label: t('slides.gallery.exhibits') },
 ])
 
 const worksList = computed(() => works.value ?? [])
-const flagshipWork = computed(() => worksList.value[0])
+const featuredWorks = computed(() => worksList.value.slice(0, GALLERY_WORK_FRAMES.length))
+const workIndex = ref(0)
+const workTitleRef = ref<HTMLElement | null>(null)
+const activeWork = computed(() => featuredWorks.value[workIndex.value] ?? featuredWorks.value[0])
+const activeWorkFrame = computed(() => getGalleryWorkFrame(workIndex.value))
+
+function prevWork() {
+  if (!featuredWorks.value.length) return
+  workIndex.value = (workIndex.value - 1 + featuredWorks.value.length) % featuredWorks.value.length
+}
+
+function nextWork() {
+  if (!featuredWorks.value.length) return
+  workIndex.value = (workIndex.value + 1) % featuredWorks.value.length
+}
+
+function openWorkDetail(work: { path: string, title: string }, originEl?: HTMLElement | null) {
+  void triggerStageTransition({
+    to: localePath(work.path),
+    title: work.title,
+    originEl: originEl ?? null,
+  })
+}
 
 function openWorkDrawer(work: Record<string, unknown>) {
   openDrawer({
@@ -61,218 +84,266 @@ onMounted(() => {
       </div>
     </template>
 
-    <!-- SLIDE 2: TÁC PHẨM #1 — KHUNG GOTHIC 2.webp DUY NHẤT + PARTICLE MOSAIC -->
+    <!-- SLIDE 2: 3 DỰ ÁN TIÊU BIỂU (KHUNG 3, 4, 7) + CHUYỂN ĐỔI BẢNG THÔNG SỐ -->
     <template #slide-2>
-      <article
-        v-if="flagshipWork"
-        class="grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14"
-      >
-        <div class="mx-auto w-full max-w-[330px] sm:max-w-[390px]">
-          <!-- Khung Gothic 2.webp: SỬ DỤNG DUY NHẤT 1 LẦN TRÊN TOÀN BỘ WEBSITE -->
-          <EngravingFrame variant="gothic">
-            <ParticleCanvas
-              :src="flagshipWork.poster || PAINTINGS.weenix.src"
-              :alt="flagshipWork.title"
-              :aspect="0.82"
-              mode="load"
-            />
-          </EngravingFrame>
-        </div>
-
-        <div>
-          <span class="label-mono text-accent">
-            III · 02 / 03 · {{ t('gallery.flagshipBadge') }}
-          </span>
-          <h2 class="mask-reveal mt-3 font-display text-3xl leading-tight text-primary sm:text-4xl md:text-5xl">
-            {{ flagshipWork.title }}
-          </h2>
-          <p class="mt-4 max-w-xl font-verse text-xl leading-relaxed text-body italic sm:text-2xl">
-            {{ flagshipWork.description }}
-          </p>
-
-          <MuseumPlaque
-            class="mt-6 max-w-lg"
-            :title="flagshipWork.title"
-            :year="flagshipWork.year"
-            :medium="flagshipWork.medium"
-            :role="flagshipWork.role"
-            :dimensions="flagshipWork.dimensions"
-            heading-tag="h3"
-          />
-
-          <div class="mt-7 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              class="museum-btn-primary group label-mono"
-              @click="openWorkDrawer(flagshipWork as unknown as Record<string, unknown>)"
-            >
-              <span>{{ t('gallery.view') }}</span>
-              <span
-                class="transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <NuxtLinkLocale
-              :to="flagshipWork.path"
-              class="vintage-btn label-mono"
-            >
-              <span>{{ t('drawer.openFullPage') }}</span>
-            </NuxtLinkLocale>
-          </div>
-        </div>
-      </article>
-    </template>
-
-    <!-- SLIDE 3: BỘ SƯU TẬP HIỆN VẬT & BẢNG THÔNG SỐ KỸ THUẬT -->
-    <template #slide-3>
-      <div>
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-token pb-5">
+      <div v-if="activeWork">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-token pb-4">
           <div>
             <p class="label-mono text-accent">
-              III · 03 / 03 · {{ t('gallery.collectionEyebrow') }}
+              III · 02 / 02 · {{ t('gallery.showcaseEyebrow') }}
             </p>
-            <h2 class="mt-2 font-display text-3xl text-primary sm:text-4xl">
-              {{ t('gallery.collectionTitle') }}
+            <h2 class="mt-1.5 font-display text-2xl text-primary sm:text-3xl">
+              {{ t('gallery.showcaseTitle') }}
             </h2>
           </div>
 
-          <div
-            class="inline-flex border border-token"
-            role="group"
-            :aria-label="t('rooms.gallery.name')"
-          >
-            <button
-              type="button"
-              class="mode-btn label-mono whitespace-nowrap"
-              :class="{ 'mode-btn--active': viewMode === 'exhibition' }"
-              :aria-pressed="viewMode === 'exhibition'"
-              @click="viewMode = 'exhibition'"
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="museum-slate inline-flex"
+              role="group"
+              :aria-label="t('rooms.gallery.name')"
             >
-              {{ t('gallery.viewExhibition') }}
-            </button>
-            <button
-              type="button"
-              class="mode-btn label-mono whitespace-nowrap"
-              :class="{ 'mode-btn--active': viewMode === 'matrix' }"
-              :aria-pressed="viewMode === 'matrix'"
-              @click="viewMode = 'matrix'"
+              <button
+                type="button"
+                class="mode-btn label-mono whitespace-nowrap"
+                :class="{ 'mode-btn--active': viewMode === 'exhibition' }"
+                :aria-pressed="viewMode === 'exhibition'"
+                @click="viewMode = 'exhibition'"
+              >
+                {{ t('gallery.viewExhibition') }}
+              </button>
+              <button
+                type="button"
+                class="mode-btn label-mono whitespace-nowrap"
+                :class="{ 'mode-btn--active': viewMode === 'matrix' }"
+                :aria-pressed="viewMode === 'matrix'"
+                @click="viewMode = 'matrix'"
+              >
+                {{ t('gallery.viewMatrix') }}
+              </button>
+            </div>
+
+            <div
+              v-if="viewMode === 'exhibition'"
+              class="flex items-center gap-2"
+              role="group"
+              :aria-label="t('gallery.showcaseTitle')"
             >
-              {{ t('gallery.viewMatrix') }}
-            </button>
+              <button
+                type="button"
+                class="carousel-btn"
+                :aria-label="t('gallery.prevWork')"
+                @click="prevWork"
+              >
+                <Icon
+                  name="ph:arrow-left-light"
+                  class="size-4"
+                  aria-hidden="true"
+                />
+              </button>
+
+              <button
+                v-for="(item, idx) in featuredWorks"
+                :key="item.path"
+                type="button"
+                class="carousel-dot font-mono text-xs"
+                :class="{ 'carousel-dot--active': idx === workIndex }"
+                :aria-pressed="idx === workIndex"
+                @click="workIndex = idx"
+              >
+                0{{ idx + 1 }}
+              </button>
+
+              <button
+                type="button"
+                class="carousel-btn"
+                :aria-label="t('gallery.nextWork')"
+                @click="nextWork"
+              >
+                <Icon
+                  name="ph:arrow-right-light"
+                  class="size-4"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Chế độ Thẻ Hiện vật (mở Drawer Blueprint) -->
-        <div
-          v-if="viewMode === 'exhibition'"
-          class="mt-8 grid gap-6 md:grid-cols-3"
+        <Transition
+          name="work-fade"
+          mode="out-in"
         >
-          <article
-            v-for="(work, index) in worksList"
-            :key="work.path"
-            class="museum-slate museum-slate--interactive group relative flex flex-col justify-between overflow-hidden p-7"
+          <!-- Chế độ Trưng bày 3 dự án (Khung 3 dragon -> 4 vine -> 7 seraph) -->
+          <div
+            v-if="viewMode === 'exhibition'"
+            key="mode-exhibition"
           >
-            <span
-              class="museum-watermark absolute top-3 right-4"
-              aria-hidden="true"
-            >{{ toRoman(index + 1) }}</span>
-
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-2 font-mono text-xs text-muted">
-                <span class="tracking-[0.2em] text-accent">{{ toRoman(index + 1) }}</span>
-                <span class="tracking-[0.16em]">{{ work.year }}</span>
-              </div>
-              <h3 class="mt-4 font-display text-2xl leading-snug text-primary transition-colors duration-200 group-hover:text-accent">
-                {{ work.title }}
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-body">
-                {{ work.description }}
-              </p>
-            </div>
-
-            <div class="relative z-10 mt-6 pt-5">
-              <div
-                class="museum-hairline mb-4"
-                aria-hidden="true"
-              />
-              <p class="font-mono text-xs text-tech">
-                {{ work.medium.slice(0, 3).join(' · ') }}
-              </p>
-              <p class="mt-1.5 font-mono text-[0.68rem] tracking-[0.14em] text-muted uppercase">
-                {{ work.dimensions }}
-              </p>
-              <button
-                type="button"
-                class="museum-link mt-5 label-mono"
-                @click="openWorkDrawer(work as unknown as Record<string, unknown>)"
+            <Transition
+              name="work-fade"
+              mode="out-in"
+            >
+              <article
+                :key="activeWork.path"
+                class="mt-6 grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12"
               >
-                <span>{{ t('gallery.view') }}</span>
-                <span
-                  class="transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                >→</span>
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <!-- Chế độ Bảng thông số kỹ thuật -->
-        <div
-          v-else
-          class="mt-8 overflow-x-auto border border-token"
-        >
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="border-b border-token bg-elevated font-mono text-xs tracking-[0.2em] text-muted uppercase">
-                <th class="px-5 py-3.5">
-                  {{ t('gallery.matrixColWork') }}
-                </th>
-                <th class="px-5 py-3.5">
-                  {{ t('gallery.matrixColStack') }}
-                </th>
-                <th class="px-5 py-3.5">
-                  {{ t('gallery.matrixColScale') }}
-                </th>
-                <th class="px-5 py-3.5">
-                  {{ t('gallery.matrixColAction') }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(work, index) in worksList"
-                :key="work.path"
-                class="border-b border-token transition-colors hover:bg-elevated"
-              >
-                <td class="px-5 py-4">
-                  <p class="font-mono text-xs text-accent">
-                    {{ toRoman(index + 1) }} · {{ work.year }}
-                  </p>
-                  <p class="mt-0.5 font-display text-xl text-primary">
-                    {{ work.title }}
-                  </p>
-                </td>
-                <td class="px-5 py-4 font-mono text-xs text-tech">
-                  {{ work.medium.join(' · ') }}
-                </td>
-                <td class="px-5 py-4 text-sm text-body">
-                  {{ work.dimensions }}
-                </td>
-                <td class="px-5 py-4">
-                  <button
-                    type="button"
-                    class="museum-link label-mono"
-                    @click="openWorkDrawer(work as unknown as Record<string, unknown>)"
+                <div class="mx-auto w-full max-w-[480px] lg:mx-0">
+                  <EngravingFrame
+                    :variant="activeWorkFrame"
+                    aspect="16 / 10"
                   >
-                    <span>{{ t('gallery.view') }}</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                    <ParticleCanvas
+                      v-if="activeWork.poster"
+                      :key="activeWork.poster"
+                      :src="activeWork.poster"
+                      :alt="activeWork.title"
+                      :aspect="16 / 10"
+                      mode="load"
+                    />
+                    <MediaSpecimenSlot
+                      v-else
+                      kind="screenshot"
+                      :label="activeWork.title"
+                      :slot-id="`gallery-work-${activeWork.order}`"
+                      aspect="16 / 10"
+                    />
+                  </EngravingFrame>
+                </div>
+
+                <div>
+                  <span class="label-mono text-accent">
+                    {{ toRoman(workIndex + 1) }} / {{ toRoman(featuredWorks.length) }} · {{ activeWork.year }} · {{ activeWork.role }}
+                  </span>
+                  <h3
+                    ref="workTitleRef"
+                    class="mt-2 font-display text-3xl leading-tight text-primary sm:text-4xl"
+                  >
+                    {{ activeWork.title }}
+                  </h3>
+                  <p class="mt-3 max-w-xl font-verse text-lg leading-relaxed text-body italic sm:text-xl">
+                    {{ activeWork.description }}
+                  </p>
+
+                  <MuseumPlaque
+                    class="mt-5 max-w-lg"
+                    :title="activeWork.title"
+                    :year="activeWork.year"
+                    :medium="activeWork.medium"
+                    :role="activeWork.role"
+                    :dimensions="activeWork.dimensions"
+                    heading-tag="h3"
+                  />
+
+                  <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <NuxtLinkLocale
+                      :to="activeWork.path"
+                      class="museum-btn-primary group label-mono"
+                      @click.prevent="openWorkDetail(activeWork, workTitleRef)"
+                    >
+                      <span>{{ t('gallery.openDetail') }}</span>
+                      <span
+                        class="transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      >→</span>
+                    </NuxtLinkLocale>
+
+                    <button
+                      type="button"
+                      class="vintage-btn label-mono"
+                      @click="openWorkDrawer(activeWork as unknown as Record<string, unknown>)"
+                    >
+                      <span>{{ t('gallery.quickPreview') }}</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </Transition>
+          </div>
+
+          <!-- Chế độ Bảng thông số kỹ thuật (đối chiếu nhanh cho nhà tuyển dụng) -->
+          <div
+            v-else
+            key="mode-matrix"
+            class="museum-slate mt-6 overflow-x-auto"
+          >
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-token bg-elevated font-mono text-xs tracking-[0.2em] text-muted uppercase">
+                  <th class="px-5 py-3.5">
+                    {{ t('gallery.matrixColWork') }}
+                  </th>
+                  <th class="px-5 py-3.5">
+                    {{ t('gallery.matrixColStack') }}
+                  </th>
+                  <th class="px-5 py-3.5">
+                    {{ t('gallery.matrixColScale') }}
+                  </th>
+                  <th class="px-5 py-3.5">
+                    {{ t('gallery.matrixColAction') }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(work, index) in worksList"
+                  :key="work.path"
+                  class="border-b border-token transition-colors last:border-b-0 hover:bg-elevated"
+                >
+                  <td class="px-5 py-4">
+                    <p class="font-mono text-xs text-accent">
+                      {{ toRoman(index + 1) }} · {{ work.year }}
+                    </p>
+                    <NuxtLinkLocale
+                      :to="work.path"
+                      class="mt-0.5 block font-display text-xl text-primary transition-colors hover:text-accent"
+                    >
+                      {{ work.title }}
+                    </NuxtLinkLocale>
+                  </td>
+                  <td class="px-5 py-4 font-mono text-xs text-tech">
+                    {{ work.medium.join(' · ') }}
+                  </td>
+                  <td class="px-5 py-4 text-sm text-body">
+                    {{ work.dimensions }}
+                  </td>
+                  <td class="px-5 py-4">
+                    <div class="flex flex-wrap items-center gap-4">
+                      <NuxtLinkLocale
+                        :to="work.path"
+                        class="museum-link label-mono"
+                      >
+                        <span>{{ t('gallery.openDetail') }}</span>
+                        <span aria-hidden="true">→</span>
+                      </NuxtLinkLocale>
+                      <button
+                        type="button"
+                        class="museum-link label-mono text-muted hover:text-accent"
+                        @click="openWorkDrawer(work as unknown as Record<string, unknown>)"
+                      >
+                        <span>{{ t('gallery.quickPreview') }}</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Transition>
+
+        <!-- Liên kết ẩn giúp Nitro prerender nhận diện đủ mọi trang /gallery/[slug] -->
+        <nav
+          class="sr-only"
+          aria-hidden="true"
+        >
+          <NuxtLinkLocale
+            v-for="item in worksList"
+            :key="`crawl-${item.path}`"
+            :to="item.path"
+            tabindex="-1"
+          >
+            {{ item.title }}
+          </NuxtLinkLocale>
+        </nav>
       </div>
     </template>
   </ExhibitionStage>
@@ -323,5 +394,62 @@ onMounted(() => {
 .mode-btn--active {
   background-color: var(--accent-soft);
   color: var(--accent-primary);
+}
+
+.carousel-btn,
+.carousel-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  transition:
+    color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    background-color 150ms var(--ease-ui);
+}
+
+.carousel-btn:hover,
+.carousel-dot:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.carousel-dot--active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.work-fade-enter-active,
+.work-fade-leave-active {
+  transition:
+    opacity 0.36s var(--ease-museum),
+    transform 0.36s var(--ease-museum);
+}
+
+.work-fade-enter-from {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.work-fade-leave-to {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-fade-enter-active,
+  .work-fade-leave-active {
+    transition-duration: 0.15s;
+  }
+
+  .work-fade-enter-from,
+  .work-fade-leave-to {
+    transform: none;
+  }
 }
 </style>

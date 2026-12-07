@@ -422,10 +422,42 @@
   }
 
   .prose-museum pre {
+    position: relative;
     overflow-x: auto;
-    border: 1px solid var(--surface-border);
-    background-color: var(--surface-elevated);
-    padding: 1.25em;
+    border: 1px solid color-mix(in oklab, var(--surface-border) 72%, transparent);
+    background-color: color-mix(in oklab, var(--color-obsidian) 70%, transparent);
+    background-image:
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      linear-gradient(var(--accent-primary), var(--accent-primary)),
+      radial-gradient(
+        circle at 0% 0%,
+        color-mix(in oklab, var(--accent-primary) 5.5%, transparent) 0%,
+        transparent 56%
+      );
+    background-repeat: no-repeat;
+    background-size:
+      9px 1px, 1px 9px,
+      9px 1px, 1px 9px,
+      9px 1px, 1px 9px,
+      9px 1px, 1px 9px,
+      100% 100%;
+    background-position:
+      top left, top left,
+      top right, top right,
+      bottom left, bottom left,
+      bottom right, bottom right,
+      0 0;
+    backdrop-filter: blur(8px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--text-primary) 5%, transparent),
+      0 20px 44px -26px rgb(0 0 0 / 0.72);
+    padding: 1.35em 1.5em;
     font-size: 0.9rem;
   }
 
@@ -449,8 +481,9 @@
     margin-block: 1.5em 0.5em;
   }
 
-  /* Bố cục đọc thoáng rộng cho trang recap /stage/[slug] (không gói trong card) */
-  .stage-article-prose {
+  /* Bố cục đọc thoáng rộng cho trang recap /stage/[slug] và /gallery/[slug] (không gói trong card) */
+  .stage-article-prose,
+  .gallery-article-prose {
     max-width: none;
   }
 
@@ -460,19 +493,42 @@
   .stage-article-prose > blockquote,
   .stage-article-prose > h2,
   .stage-article-prose > h3,
-  .stage-article-prose > pre {
+  .stage-article-prose > pre,
+  .gallery-article-prose > p,
+  .gallery-article-prose > ul,
+  .gallery-article-prose > ol,
+  .gallery-article-prose > blockquote,
+  .gallery-article-prose > h2,
+  .gallery-article-prose > h3,
+  .gallery-article-prose > pre {
     max-width: 72ch;
   }
 
   .stage-article-prose > p:has(> img),
-  .stage-article-prose > table {
+  .stage-article-prose > p:has(> .svg-plate),
+  .stage-article-prose > table,
+  .gallery-article-prose > p:has(> img),
+  .gallery-article-prose > p:has(> .svg-plate),
+  .gallery-article-prose > table {
     max-width: none;
   }
 
-  .stage-article-prose > table {
+  .stage-article-prose > table,
+  .gallery-article-prose > table {
     display: block;
     overflow-x: auto;
     margin-block: 2em;
+  }
+
+  .gallery-article-prose > p:has(> img) + p > em:only-child,
+  .gallery-article-prose > p:has(> .svg-plate) + p > em:only-child,
+  .gallery-article-prose > p:has(> img) > em:last-child,
+  .gallery-article-prose > p:has(> .svg-plate) > em:last-child {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.55;
   }
 
   .prose-museum table {
@@ -496,44 +552,64 @@
     color: var(--text-muted);
   }
 
-  /* Mặt Bản vẽ kỹ thuật */
+  /* Mặt Bản vẽ kỹ thuật (Da Vinci Codex — kết hợp chiều sâu hệ thống & thẩm mỹ bảo tàng) */
   .prose-blueprint {
-    font-family: var(--font-mono);
-    font-size: 0.92rem;
-    color: var(--color-blueprint-line);
+    color: var(--text-body);
   }
 
   .prose-blueprint h2,
   .prose-blueprint h3 {
     font-family: var(--font-mono);
     font-size: 0.82rem;
-    letter-spacing: 0.25em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--color-swan);
+    color: var(--accent-primary);
   }
 
-  .prose-blueprint strong,
+  .prose-blueprint strong {
+    color: var(--text-primary);
+  }
+
   .prose-blueprint code {
-    color: var(--color-swan);
+    color: var(--accent-tech);
   }
 
   .prose-blueprint ul > li::before {
     content: "▸";
-    color: var(--color-blueprint-line);
+    color: var(--accent-primary);
   }
 
   .prose-blueprint pre {
-    border-color: color-mix(in oklab, var(--color-blueprint-line) 35%, transparent);
-    background-color: color-mix(in oklab, var(--color-blueprint) 70%, black);
+    border-color: color-mix(in oklab, var(--surface-border) 76%, transparent);
+    background-color: color-mix(in oklab, var(--color-obsidian) 74%, transparent);
+  }
+
+  .prose-blueprint table {
+    border-top: 1px solid color-mix(in oklab, var(--surface-border) 85%, transparent);
+    background-color: color-mix(in oklab, var(--color-obsidian) 52%, transparent);
   }
 
   .prose-blueprint th,
   .prose-blueprint td {
-    border-color: color-mix(in oklab, var(--color-blueprint-line) 30%, transparent);
+    border-color: color-mix(in oklab, var(--surface-border) 68%, transparent);
+    padding: 0.85em 1em;
+    vertical-align: top;
+  }
+
+  .prose-blueprint tbody tr {
+    transition: background-color 180ms var(--ease-ui);
+  }
+
+  .prose-blueprint tbody tr:hover {
+    background-color: color-mix(in oklab, var(--surface-elevated) 55%, transparent);
   }
 
   .prose-blueprint th {
-    color: var(--color-blueprint-line);
+    color: var(--accent-primary);
+  }
+
+  .prose-blueprint td:last-child {
+    color: var(--text-primary);
   }
 }
 

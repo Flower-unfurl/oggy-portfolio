@@ -38,7 +38,7 @@
     },
     "gallery": {
       "topology": "AWS Topology",
-      "flagship": "Flagship #1",
+      "flagship": "Featured Works",
       "exhibits": "Collection"
     },
     "archive": {
@@ -206,9 +206,15 @@
   "gallery": {
     "intro": "Each project is an engineering artifact — open its drawer to flip between Story and Technical Blueprint.",
     "flagshipBadge": "Flagship Exhibit",
+    "showcaseEyebrow": "3 Featured Projects",
+    "showcaseTitle": "Project Showcase",
+    "prevWork": "Previous project",
+    "nextWork": "Next project",
+    "openDetail": "View Project Detail",
+    "quickPreview": "Quick Blueprint",
     "collectionEyebrow": "Engineering Artifacts",
     "collectionTitle": "Selected Works & Specifications",
-    "viewExhibition": "Exhibit Carousel",
+    "viewExhibition": "Showcase",
     "viewMatrix": "Spec Matrix",
     "year": "Year",
     "medium": "Medium",

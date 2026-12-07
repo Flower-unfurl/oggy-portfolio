@@ -27,8 +27,8 @@ export const ENGRAVING_FRAMES: Record<EngravingVariant, EngravingFrameMeta> = {
   gothic: {
     src: '/picture-frame/processed/2.webp',
     aspect: 736 / 882,
-    singleUseRoom: 'gallery-flagship',
-    inset: { top: '17%', right: '20.5%', bottom: '11.5%', left: '20.5%' },
+    singleUseRoom: 'archive-correspondence',
+    inset: { top: '16.6%', right: '20.5%', bottom: '10.6%', left: '20.5%' },
   },
   dragon: {
     src: '/picture-frame/processed/3.webp',
@@ -50,6 +50,17 @@ export const ENGRAVING_FRAMES: Record<EngravingVariant, EngravingFrameMeta> = {
     src: '/picture-frame/processed/7.webp',
     aspect: 494 / 668,
   },
+}
+
+/**
+ * Thứ tự khung khắc đại diện cho 3 dự án trong /gallery?s=2 và ảnh đầu trang /gallery/[slug]:
+ * Dự án 1 -> Khung 3 (dragon), Dự án 2 -> Khung 4 (vine), Dự án 3 -> Khung 7 (seraph).
+ */
+export const GALLERY_WORK_FRAMES: readonly EngravingVariant[] = ['dragon', 'vine', 'seraph'] as const
+
+export function getGalleryWorkFrame(index: number): EngravingVariant {
+  const safeIndex = Math.max(0, Math.floor(index)) % GALLERY_WORK_FRAMES.length
+  return GALLERY_WORK_FRAMES[safeIndex] ?? 'vine'
 }
 
 export interface MediaSpecimenMeta {

@@ -49,9 +49,9 @@ function localeCollections() {
         source: { include: `${locale}/stages/*.md`, prefix: '/stage' },
         schema: stageSchema,
       })],
-      [`works_${locale}`, defineCollection({
+      [`gallery_${locale}`, defineCollection({
         type: 'page',
-        source: { include: `${locale}/works/*.md`, prefix: '/gallery' },
+        source: { include: `${locale}/gallery/*.md`, prefix: '/gallery' },
         schema: workSchema,
       })],
       [`journal_${locale}`, defineCollection({

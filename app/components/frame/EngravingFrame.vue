@@ -55,8 +55,11 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
       :src="meta.src"
       alt=""
       aria-hidden="true"
-      class="engraving-art engraving-mount__ornament pointer-events-none absolute top-0 left-0 z-10 h-auto object-contain object-top-left"
-      :class="`engraving-mount__ornament--${variant}`"
+      class="engraving-art engraving-mount__ornament pointer-events-none absolute top-0 z-10 h-auto object-contain"
+      :class="[
+        `engraving-mount__ornament--${variant}`,
+        variant === 'dragon' ? 'right-0 object-top-right' : 'left-0 object-top-left',
+      ]"
       decoding="async"
     >
     <div
@@ -119,6 +122,10 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
 }
 
 /* Gờ khung ôm ngoài: padding tạo rãnh tối vừa đúng độ dày thân chữ L của từng hoạ tiết */
+.engraving-mount--dragon {
+  padding: clamp(1.75rem, 6.2%, 2.45rem) clamp(1.75rem, 6.2%, 2.45rem) 0 0;
+}
+
 .engraving-mount--vine {
   padding: clamp(1.75rem, 6.2%, 2.45rem) 0 0 clamp(1.75rem, 6.2%, 2.45rem);
 }
@@ -133,6 +140,11 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
 
 .engraving-mount--floral {
   padding: clamp(1.5rem, 5.4%, 2.1rem) 0 0 clamp(1.5rem, 5.4%, 2.1rem);
+}
+
+.engraving-mount__ornament--dragon {
+  width: clamp(118px, 31%, 160px);
+  max-height: 84%;
 }
 
 .engraving-mount__ornament--vine {
