@@ -54,6 +54,9 @@
     "vue-tsc": "^3.3.14"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": "24.x"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

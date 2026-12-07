@@ -84,6 +84,8 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    // Địa chỉ gốc của site, cần cho thẻ hreflang và canonical (SEO).
+    baseUrl: 'https://phuc-khang-arte.vercel.app',
     defaultLocale: 'vi',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
