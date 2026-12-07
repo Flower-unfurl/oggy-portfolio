@@ -33,7 +33,7 @@ const noteKey = computed(() => {
 const fallbackBg = computed(() => {
   if (props.poster) return props.poster
   if (props.kind === 'portrait') return '/paintings/swan-hands.webp'
-  if (props.kind === 'video') return '/paintings/savrasov-storm.png'
+  if (props.kind === 'video') return '/paintings/Krimsly-bridge-in-inclement-weather-Savrasov.jpg'
   return '/paintings/white-peacock.webp'
 })
 </script>

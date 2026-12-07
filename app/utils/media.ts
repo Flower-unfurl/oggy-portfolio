@@ -92,7 +92,7 @@ export const SAMPLE_MEDIA_SLOTS: Record<string, MediaSpecimenMeta> = {
     slotId: 'work-pipeline-demo',
     kind: 'video',
     src: undefined,
-    fallbackPainting: '/paintings/savrasov-storm.png',
+    fallbackPainting: '/paintings/Krimsly-bridge-in-inclement-weather-Savrasov.jpg',
   },
   workCarteraPreview: {
     slotId: 'work-cartera-preview',

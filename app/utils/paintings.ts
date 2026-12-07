@@ -41,9 +41,9 @@ export const PAINTINGS: Record<PaintingKey, Painting> = {
     license: 'public-domain',
   },
   'savrasov': {
-    src: '/paintings/savrasov-storm.png',
-    blurSrc: '/paintings/blur/savrasov-storm.webp',
-    aspect: 700 / 469,
+    src: '/paintings/Krimsly-bridge-in-inclement-weather-Savrasov.jpg',
+    blurSrc: '/paintings/blur/Krimsly-bridge-in-inclement-weather-Savrasov.webp',
+    aspect: 1000 / 750,
     artist: 'Alexei Savrasov',
     license: 'public-domain',
   },
