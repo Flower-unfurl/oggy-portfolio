@@ -7,7 +7,7 @@ date: "2026"
 location: Tầng 26, Bitexco Financial Tower, TP.HCM
 audience: 100+ khán thính giả cộng đồng AWS
 role: Speaker · Lead Cloud Architect & Game Engine Dev
-poster: /stage/chrono-genesis/6C7A1569.jpg
+poster: /ii-stage/chrono-genesis/6C7A1569.jpg
 topics:
   - AWS Serverless
   - API Gateway WebSocket
@@ -26,7 +26,7 @@ Vào ngày thứ Bảy tại sự kiện **AWS Community Day** diễn ra ở t�
 
 Mong muốn lớn nhất của tôi là giúp những người đi sau khi bước chân vào thế giới Cloud có thể nhìn thấy trước các "cạm bẫy" kỹ thuật, từ đó rút ngắn thời gian thử sai và tìm ra lộ trình tối ưu hơn.
 
-![Chia sẻ hành trình Cloud Journey tại AWS Community Day](/stage/chrono-genesis/6C7A1581.jpg)
+![Chia sẻ hành trình Cloud Journey tại AWS Community Day](/ii-stage/chrono-genesis/6C7A1581.jpg)
 *Khoảnh khắc kể lại hành trình 3 tháng từ nền tảng AWS đến lúc đưa tựa game thẻ bài lên kiến trúc Serverless.*
 
 <!-- TODO: Bổ sung link GitHub repo Chrono Genesis TCG khi sẵn sàng -->
@@ -37,7 +37,7 @@ Mong muốn lớn nhất của tôi là giúp những người đi sau khi bư�
 
 Để vận hành một tựa game đối kháng thời gian thực mà không cần duy trì máy chủ vật lý chạy liên tục, tôi đã thiết kế hệ thống backend hướng sự kiện (event-driven), kết hợp **WebSocket API Gateway** để đồng bộ trạng thái trận đấu tức thì cùng **4 pattern nền tảng** (triển khai hạ tầng bằng AWS CDK stack `ChronoGenesis` tại `ap-southeast-1`):
 
-![Sơ đồ kiến trúc AWS Serverless của Chrono Genesis TCG](/stage/chrono-genesis/chrono-architecture.svg)
+![Sơ đồ kiến trúc AWS Serverless của Chrono Genesis TCG](/ii-stage/chrono-genesis/chrono-architecture.svg)
 *Sơ đồ kiến trúc Event-Driven Serverless toàn diện của dự án Chrono Genesis TCG sau 3 tháng tối ưu.*
 
 1. **Synchronous — Xử lý đồng bộ (`API Gateway -> Lambda -> DynamoDB`)**: Đảm nhận các thao tác yêu cầu độ trễ thấp và phản hồi ngay lập tức như kiểm tra bộ bài (deck validation), truy xuất dữ liệu lá bài và cập nhật trạng thái lượt đánh vào DynamoDB.
@@ -45,7 +45,7 @@ Mong muốn lớn nhất của tôi là giúp những người đi sau khi bư�
 3. **Scheduled Watchdog — Giám sát định thời (`EventBridge Scheduler -> Lambda`)**: Đóng vai trò như một "watchdog" tự động cho từng ván đấu. Nếu một trong hai người chơi AFK hoặc treo lượt, EventBridge tự động cập nhật lịch trình timeout để thông báo hệ thống, xử lý thua lượt và dọn dẹp tài nguyên trận đấu.
 4. **Asynchronous Decoupling — Xử lý bất đồng bộ (`SQS + DLQ -> Lambda`)**: Điều tiết lưu lượng khi kết thúc trận đấu. Dữ liệu tổng kết, lịch sử đấu và cập nhật phần thưởng được đẩy vào hàng đợi SQS để ghi xuống DB tuần tự, tránh tình trạng dồn dập (burst traffic). Kết hợp cùng **Dead-Letter Queue (DLQ)**, các message lỗi được cô lập sang một bên để hệ thống tiếp tục xử lý trơn tru các trận đấu kế tiếp.
 
-![Trình bày sơ đồ kiến trúc giai đoạn 3 tháng trên sân khấu AWS](/stage/chrono-genesis/6C7A1597.jpg)
+![Trình bày sơ đồ kiến trúc giai đoạn 3 tháng trên sân khấu AWS](/ii-stage/chrono-genesis/6C7A1597.jpg)
 *Phân tích trực tiếp kiến trúc đa tầng và cơ chế đồng bộ trạng thái trước cộng đồng AWS.*
 
 ### Đóng góp chính trong dự án
@@ -64,7 +64,7 @@ Quá trình đưa một hệ thống Serverless vào thực tế đã dạy cho 
 - **Gộp quyền IAM — Vi phạm nguyên tắc đặc quyền tối thiểu (Least Privilege)**: Vì muốn tiện lợi lúc mới bắt đầu, tôi đã gộp nhiều policy vào chung một IAM Role cho các Lambda. Nhận ra rủi ro bảo mật này, tôi tái cấu trúc lại toàn bộ hệ thống phân quyền, tách bạch Role riêng biệt với đúng quyền hạn tối thiểu cho từng function.
 - **Triển khai thiếu kiểm soát phiên bản**: Deploy đè trực tiếp lên bản `$LATEST` tiềm ẩn rủi ro lớn khi cần rollback. Áp dụng **Lambda Versions và Aliases** giúp quy trình phát hành an toàn, kiểm soát phiên bản rõ ràng và tách biệt môi trường chuẩn xác.
 
-![Live demo Chrono Genesis TCG trên sân khấu AWS Community Day](/stage/chrono-genesis/6C7A1600.jpg)
+![Live demo Chrono Genesis TCG trên sân khấu AWS Community Day](/ii-stage/chrono-genesis/6C7A1600.jpg)
 *Phần trình diễn trực tiếp (Live Demo) giao diện đăng nhập và đấu trường Chrono Genesis TCG ngay trên bục diễn giả.*
 
 ---

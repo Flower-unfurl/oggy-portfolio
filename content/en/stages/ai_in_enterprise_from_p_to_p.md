@@ -7,7 +7,7 @@ date: "2026"
 location: FPT University, Ho Chi Minh City
 audience: 100+ students & AWS community builders
 role: Opening Speaker · Session 1 (From Prototype to Production)
-poster: /stage/Ai-from-prototype-to-product/6C7A2008.JPG
+poster: /ii-stage/Ai-from-prototype-to-product/6C7A2008.JPG
 topics:
   - Amazon Bedrock
   - Bedrock AgentCore
@@ -31,7 +31,7 @@ As part of the **AI in Enterprise** workshop series under FPT University's **Clo
 
 As the opening speaker for **Session 1**, my mission was to look past the surface appeal of a local demo and examine what separates a clever laptop prototype from an enterprise system a business can genuinely trust.
 
-![Opening Session 1: From Prototype to Production at the Cloud Mastery workshop](/stage/Ai-from-prototype-to-product/6C7A1982.JPG)
+![Opening Session 1: From Prototype to Production at the Cloud Mastery workshop](/ii-stage/Ai-from-prototype-to-product/6C7A1982.JPG)
 *Opening Session 1: "From Prototype to Production — Secure, Reliable, Scalable Enterprise AI on the Cloud."*
 
 ---
@@ -49,7 +49,7 @@ Moving from an experimental prototype to an enterprise workload shifts the engin
 | **Users** | Single user (the developer or a small test group). | Thousands to millions of users hitting the system simultaneously (**High Concurrency**). |
 | **Operation** | Run-once execution; if it crashes, simply restart the script. | Continuous **24/7** operation backed by strict **SLAs** (e.g., **99.9%** uptime allows at most ≈ 8.8 hours of downtime/year; **99.99%** shrinks that budget to ≈ 52 minutes/year). |
 
-![The One Restaurant analogy contrasting Prototype AI with Enterprise AI](/stage/Ai-from-prototype-to-product/6C7A2000.JPG)
+![The One Restaurant analogy contrasting Prototype AI with Enterprise AI](/ii-stage/Ai-from-prototype-to-product/6C7A2000.JPG)
 *Full auditorium view while unpacking the "One Restaurant" analogy—moving from a home kitchen (Prototype) to a restaurant chain (Enterprise AI) backed by a central kitchen (Cloud).*
 
 ---
@@ -73,7 +73,7 @@ Real-world user traffic follows sharp peaks and troughs. Provisioning static com
 - **Stateless Horizontal Scaling**: Rather than relying on vertical scaling (which inevitably hits hardware ceilings), cloud-native architectures scale horizontally using **Application Load Balancers**, **Auto Scaling**, and **AWS Lambda** (which dynamically instantiates isolated execution environments per incoming event). Horizontal elasticity requires compute layers to remain **stateless**, externalizing session and user state into shared databases or distributed caches.
 - **Managing LLM Quota Constraints**: Foundation Model APIs enforce strict **RPM** (Requests Per Minute) and **TPM** (Tokens Per Minute) quotas. Scaling AI workloads therefore requires request queuing, intelligent backoff/retry strategies, and proactive quota provisioning ahead of traffic surges.
 
-![Presenting the Elastic Scalability pillar at the AWS podium](/stage/Ai-from-prototype-to-product/6C7A2009.JPG)
+![Presenting the Elastic Scalability pillar at the AWS podium](/ii-stage/Ai-from-prototype-to-product/6C7A2009.JPG)
 *Breaking down elastic scaling curves and LLM RPM/TPM quota management at the AWS podium.*
 
 ### 3.3. Reliability — Designing for Inevitable Failure

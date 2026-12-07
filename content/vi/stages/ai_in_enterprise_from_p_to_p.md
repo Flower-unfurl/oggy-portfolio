@@ -7,7 +7,7 @@ date: "2026"
 location: Đại học FPT (FPT University), TP.HCM
 audience: 100+ sinh viên & kỹ sư cộng đồng AWS
 role: Opening Speaker · Session 1 (From Prototype to Production)
-poster: /stage/Ai-from-prototype-to-product/6C7A2008.JPG
+poster: /ii-stage/Ai-from-prototype-to-product/6C7A2008.JPG
 topics:
   - Amazon Bedrock
   - Bedrock AgentCore
@@ -31,7 +31,7 @@ Trong chuỗi sự kiện **AI in Enterprise** thuộc chương trình **Cloud M
 
 Với vai trò là người mở màn ở **Session 1**, mục tiêu của tôi là giúp các kỹ sư trẻ nhìn xuyên qua lớp hào nhoáng của một bản demo chạy local để thấy rõ **khoảng cách thực sự giữa Prototype và Production**.
 
-![Khoảnh khắc mở màn Session 1: From Prototype to Production tại chuỗi Cloud Mastery](/stage/Ai-from-prototype-to-product/6C7A1982.JPG)
+![Khoảnh khắc mở màn Session 1: From Prototype to Production tại chuỗi Cloud Mastery](/ii-stage/Ai-from-prototype-to-product/6C7A1982.JPG)
 *Khoảnh khắc mở màn Session 1: "From Prototype to Production — Secure, Reliable, Scalable Enterprise AI on the Cloud".*
 
 ---
@@ -49,7 +49,7 @@ Khi chuyển dịch từ môi trường thử nghiệm sang doanh nghiệp, hệ
 | **Người dùng (Users)** | Đơn lẻ (chỉ người phát triển hoặc nhóm nhỏ test). | Hàng nghìn đến hàng triệu người dùng truy cập đồng thời (**High Concurrency**). |
 | **Vận hành (Operation)** | Chạy xong là kết thúc; gặp lỗi có thể chạy lại từ đầu. | Vận hành liên tục **24/7** dưới các cam kết **SLA** khắt khe (ví dụ: **99.9%** uptime chỉ cho phép ngừng tối đa ≈ 8.8 giờ/năm; **99.99%** chỉ còn ≈ 52 phút/năm). |
 
-![Phép ẩn dụ One Restaurant giải thích khoảng cách giữa Prototype và Enterprise AI](/stage/Ai-from-prototype-to-product/6C7A2000.JPG)
+![Phép ẩn dụ One Restaurant giải thích khoảng cách giữa Prototype và Enterprise AI](/ii-stage/Ai-from-prototype-to-product/6C7A2000.JPG)
 *Toàn cảnh khán phòng khi phân tích phép ẩn dụ "One Restaurant": từ căn bếp gia đình (Prototype) đến chuỗi nhà hàng (Enterprise AI) và bếp trung tâm (Cloud).*
 
 ---
@@ -73,7 +73,7 @@ Lưu lượng người dùng thực tế luôn có các đỉnh cao điểm (pea
 - **Stateless Horizontal Scaling**: Thay vì nâng cấp phần cứng đơn lẻ (Vertical Scaling vốn luôn có trần giới hạn), hệ thống cloud mở rộng theo chiều ngang (Horizontal Scaling) thông qua **Application Load Balancer**, **Auto Scaling**, và **AWS Lambda** (tự động nhân bản môi trường thực thi theo từng sự kiện). Điều kiện tiên quyết là tầng tính toán phải **stateless** — toàn bộ trạng thái phiên được tách ra lưu trữ tập trung tại Database hoặc Cache.
 - **Quản trị Quota đặc thù của LLM**: Việc gọi Foundation Model luôn chịu giới hạn về **RPM** (Requests Per Minute) và **TPM** (Tokens Per Minute). Do đó, mở rộng hệ thống AI đòi hỏi phải thiết kế cơ chế hàng đợi (queuing), cơ chế thử lại thông minh và chủ động đăng ký tăng hạn mức (quota increase) trước các chiến dịch lớn.
 
-![Trình bày trụ cột Elastic Scalability trên bục diễn giả AWS](/stage/Ai-from-prototype-to-product/6C7A2009.JPG)
+![Trình bày trụ cột Elastic Scalability trên bục diễn giả AWS](/ii-stage/Ai-from-prototype-to-product/6C7A2009.JPG)
 *Phân tích bài toán co giãn đàn hồi theo đỉnh tải (Elastic Scalability) và giới hạn RPM/TPM khi gọi Foundation Models.*
 
 ### 3.3. Reliability — Độ tin cậy khi sự cố chắc chắn xảy ra

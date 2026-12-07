@@ -7,7 +7,7 @@ date: "2026"
 location: 26th Floor, Bitexco Financial Tower, HCMC
 audience: 100+ AWS community builders & engineers
 role: Speaker · Lead Cloud Architect & Game Engine Dev
-poster: /stage/chrono-genesis/6C7A1569.jpg
+poster: /ii-stage/chrono-genesis/6C7A1569.jpg
 topics:
   - AWS Serverless
   - API Gateway WebSocket
@@ -26,7 +26,7 @@ At **AWS Community Day** on the 26th floor of Bitexco Financial Tower, I deliver
 
 My goal was simple: to give fellow builders stepping into the cloud a clearer roadmap so they can avoid the traps I fell into and move forward with confidence.
 
-![Sharing my 3-month cloud journey on stage at AWS Community Day](/stage/chrono-genesis/6C7A1581.jpg)
+![Sharing my 3-month cloud journey on stage at AWS Community Day](/ii-stage/chrono-genesis/6C7A1581.jpg)
 *Walking the audience through the 3-month progression from AWS foundations to a fully serverless multiplayer card game.*
 
 <!-- TODO: Add public GitHub repository link for Chrono Genesis TCG when ready -->
@@ -37,7 +37,7 @@ My goal was simple: to give fellow builders stepping into the cloud a clearer ro
 
 To support real-time turn-based gameplay without managing idle game servers, I designed a decoupled, event-driven serverless backend combining **WebSocket API Gateway** for live state synchronization with **4 foundational cloud patterns** (provisioned via the `ChronoGenesis` AWS CDK stack in `ap-southeast-1`):
 
-![Serverless Architecture Diagram of Chrono Genesis TCG](/stage/chrono-genesis/chrono-architecture.svg)
+![Serverless Architecture Diagram of Chrono Genesis TCG](/ii-stage/chrono-genesis/chrono-architecture.svg)
 *End-to-End Event-Driven Serverless Architecture of Chrono Genesis TCG after 3 months of iteration.*
 
 1. **Synchronous Request-Response (`API Gateway -> Lambda -> DynamoDB`)**: Handles immediate, low-latency game actions such as deck validation, card metadata lookups, and core turn state mutations in DynamoDB.
@@ -45,7 +45,7 @@ To support real-time turn-based gameplay without managing idle game servers, I d
 3. **Scheduled Watchdog (`EventBridge Scheduler -> Lambda`)**: Acts as an automated match watchdog. Whenever a player goes AFK or stalls during a turn, EventBridge dynamically updates and triggers timeout schedules to notify the system, enforce turn forfeiture, and clean up orphaned match states.
 4. **Asynchronous Decoupling (`SQS + DLQ -> Lambda`)**: Smooths out traffic spikes at the end of matches. Post-game statistics, match logs, and reward updates are queued in SQS to process writes sequentially rather than overwhelming DynamoDB. Paired with a **Dead-Letter Queue (DLQ)**, poison-pill messages are isolated immediately—preventing head-of-line blocking and ensuring subsequent match records process cleanly without full retries.
 
-![Explaining the 3-month serverless architecture on stage](/stage/chrono-genesis/6C7A1597.jpg)
+![Explaining the 3-month serverless architecture on stage](/ii-stage/chrono-genesis/6C7A1597.jpg)
 *Breaking down the multi-service architecture and state synchronization flow on stage at Bitexco.*
 
 ### Core Contributions
@@ -64,7 +64,7 @@ Building a real-world serverless system taught me lessons no documentation ever 
 - **Over-Permissive IAM Roles**: Early in development, I grouped multiple service permissions into a single shared IAM Role for convenience, violating the **Principle of Least Privilege**. I refactored the security boundary so each Lambda function operates with granular, function-specific execution roles.
 - **Uncontrolled Production Rollouts**: Deploying directly to `$LATEST` made rollbacks risky. Adopting **Lambda Versions and Aliases** enabled immutable releases, safer traffic shifting, and clean environment separation.
 
-![Live demo of Chrono Genesis TCG at the AWS podium](/stage/chrono-genesis/6C7A1600.jpg)
+![Live demo of Chrono Genesis TCG at the AWS podium](/ii-stage/chrono-genesis/6C7A1600.jpg)
 *Running the live browser demo of Chrono Genesis TCG from the AWS Community Day podium.*
 
 ---
