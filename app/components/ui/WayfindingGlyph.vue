@@ -1,15 +1,15 @@
 <!--
-  Ký hiệu nét mảnh cho thẻ chú giải: con lăn chuột (chấm sáng trượt xuống), vuốt (chấm trượt lên),
-  và mũi tên `›` khẽ nhịp sang phải. Chuyển động chậm, lặp nhẹ; tắt khi giảm chuyển động.
+  Ký hiệu nét mảnh: con lăn chuột (chấm sáng trượt xuống) hoặc vuốt (chấm trượt lên),
+  cho dòng gợi ý cuộn lần ghé đầu. Chuyển động chậm, lặp nhẹ; tắt khi giảm chuyển động.
 -->
 <script setup lang="ts">
-defineProps<{ kind: 'wheel' | 'swipe' | 'chevron' }>()
+defineProps<{ kind: 'wheel' | 'swipe' }>()
 </script>
 
 <template>
   <svg
     viewBox="0 0 24 32"
-    class="glyph h-8 w-6 shrink-0"
+    class="glyph h-6 w-[18px] shrink-0"
     fill="none"
     stroke="currentColor"
     stroke-width="1.1"
@@ -35,7 +35,7 @@ defineProps<{ kind: 'wheel' | 'swipe' | 'chevron' }>()
       />
     </template>
 
-    <template v-else-if="kind === 'swipe'">
+    <template v-else>
       <path d="M12 26V6" />
       <circle
         class="glyph__dot glyph__dot--up"
@@ -47,11 +47,6 @@ defineProps<{ kind: 'wheel' | 'swipe' | 'chevron' }>()
       />
     </template>
 
-    <path
-      v-else
-      class="glyph__chevron"
-      d="M9 7L16 16L9 25"
-    />
   </svg>
 </template>
 
@@ -68,10 +63,6 @@ defineProps<{ kind: 'wheel' | 'swipe' | 'chevron' }>()
   animation: glyph-up 2s var(--ease-museum) infinite;
 }
 
-.glyph__chevron {
-  animation: glyph-nudge 2s var(--ease-museum) infinite;
-}
-
 @keyframes glyph-down {
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
@@ -84,15 +75,9 @@ defineProps<{ kind: 'wheel' | 'swipe' | 'chevron' }>()
   100% { opacity: 0; transform: translateY(-14px); }
 }
 
-@keyframes glyph-nudge {
-  0%, 100% { transform: translateX(0); opacity: 0.7; }
-  50% { transform: translateX(3px); opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .glyph__dot--down,
-  .glyph__dot--up,
-  .glyph__chevron {
+  .glyph__dot--up {
     animation: none;
   }
 }

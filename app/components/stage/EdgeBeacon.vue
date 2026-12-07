@@ -4,6 +4,8 @@
   - Sau nhịp đọc tự nhiên (2.4s–4.2s), chỉ hiện duy nhất mũi tên mảnh `›` nằm cố định (không chạy theo chuột, không đường gạch thừa, không quầng đè rìa).
   - Khi hover (hoặc người đọc nhanh rà chuột vào cạnh phải): tách mượt thành `››` kèm chú thích ngang chỉ phần kế tiếp hoặc cánh triển lãm kế tiếp.
   - Tự blur sau khi click chuột để không bao giờ bị dính khung focus khi chuyển trang liên tục.
+  - Gian cuối của cánh (plan/06 · v4.5): sau nhịp ngắn, nút tự mở trạng thái hover — `››` sáng đồng,
+    chú thích "Sang cánh …" hiện sẵn, hai mũi tên khẽ vẫy mỗi ~2.8s — để người xem biết đây là lối sang cánh mới.
 -->
 <script setup lang="ts">
 const { t } = useI18n()
@@ -18,7 +20,9 @@ const {
   next,
   prev,
 } = useExhibitionStage()
-const { isOpen: isGuideOpen } = useWayfindingGuide()
+
+/** Ở gian cuối, lối sang cánh mới cần lên tiếng sớm hơn nhịp đọc thường. */
+const FINAL_BAY_DELAY_MS = 1600
 
 const currentRoom = computed(() => findRoom(stripLocalePrefix(route.path)) ?? ROOMS[0]!)
 const nextWing = computed(() => nextRoom(currentRoom.value.key))
@@ -33,6 +37,7 @@ const beaconCaption = computed(() => {
   return `${num} · ${nextSlide.value?.label ?? t('compass.next')}`
 })
 
+const isFinalBay = computed(() => isStageMode.value && isLast.value)
 const isRevealed = ref(false)
 const isHovered = ref(false)
 let readTimer: ReturnType<typeof setTimeout> | undefined
@@ -53,7 +58,7 @@ function armReadingCadence() {
 
   // Đợi chuyển slide hoàn tất một nhịp rồi mới đo chữ và hẹn giờ hé sáng.
   readTimer = setTimeout(() => {
-    const delay = prefersReducedMotion() ? 600 : computeReadingDelayMs()
+    const delay = prefersReducedMotion() ? 600 : isFinalBay.value ? FINAL_BAY_DELAY_MS : computeReadingDelayMs()
     readTimer = setTimeout(() => {
       isRevealed.value = true
     }, delay)
@@ -65,7 +70,8 @@ watch([activeIndex, () => route.path], armReadingCadence)
 onMounted(armReadingCadence)
 onBeforeUnmount(() => clearTimeout(readTimer))
 
-const isVisible = computed(() => isRevealed.value || isHovered.value || isGuideOpen.value)
+const isVisible = computed(() => isRevealed.value || isHovered.value)
+const isSummoning = computed(() => isFinalBay.value && isRevealed.value)
 
 function handleAdvance(event: MouseEvent) {
   // Bỏ trạng thái focus khi click chuột để tránh dính khung viền khi chuyển trang liên tục.
@@ -104,7 +110,7 @@ function handlePointerLeave() {
       'edge-beacon--visible': isVisible,
       'edge-beacon--glow': isRevealed,
       'edge-beacon--wing': !isStageMode || isLast,
-      'edge-beacon--beckon': isGuideOpen,
+      'edge-beacon--summon': isSummoning,
     }"
     :aria-label="beaconCaption"
     @click="handleAdvance"
@@ -151,7 +157,6 @@ function handlePointerLeave() {
   <!-- MOBILE (< md): Nét gãy `‹` và `›` tinh gọn, bỏ đường gạch vàng ngang -->
   <div
     class="pointer-events-none fixed inset-x-5 bottom-4 z-30 flex items-center justify-between md:hidden"
-    :class="{ 'edge-beacon--beckon': isGuideOpen }"
   >
     <button
       v-if="isStageMode && !isFirst"
@@ -178,7 +183,10 @@ function handlePointerLeave() {
     <button
       type="button"
       class="mobile-cue mobile-cue--next"
-      :class="isVisible ? 'mobile-cue--visible pointer-events-auto' : 'pointer-events-none opacity-0'"
+      :class="[
+        isVisible ? 'mobile-cue--visible pointer-events-auto' : 'pointer-events-none opacity-0',
+        { 'mobile-cue--summon': isSummoning },
+      ]"
       :tabindex="isVisible ? 0 : -1"
       :aria-label="beaconCaption"
       @click="handleAdvance"
@@ -186,18 +194,35 @@ function handlePointerLeave() {
       <span class="font-mono text-[0.65rem] tracking-[0.16em] uppercase">
         {{ beaconCaption }}
       </span>
-      <svg
-        viewBox="0 0 12 24"
-        class="h-4 w-2.5"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.35"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+      <span
+        class="mobile-cue__chevrons inline-flex"
         aria-hidden="true"
       >
-        <path d="M2.5 2.5L9.5 12L2.5 21.5" />
-      </svg>
+        <svg
+          v-if="isSummoning"
+          viewBox="0 0 12 24"
+          class="-mr-1 h-4 w-2.5 opacity-60"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2.5 2.5L9.5 12L2.5 21.5" />
+        </svg>
+        <svg
+          viewBox="0 0 12 24"
+          class="h-4 w-2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.5 2.5L9.5 12L2.5 21.5" />
+        </svg>
+      </span>
     </button>
   </div>
 
@@ -327,19 +352,44 @@ function handlePointerLeave() {
   color: color-mix(in oklab, var(--text-muted) 48%, transparent);
 }
 
-/* Thẻ chú giải đang mở: `›` nổi lên trên lớp mờ và ánh lên một lần, để người xem nối lời chỉ dẫn với nút thật. */
-.edge-beacon--beckon {
-  z-index: 76;
+/*
+  Gian cuối: giữ sẵn trạng thái hover (`››` + chú thích), sáng đồng hơn, quầng mờ quanh nét,
+  và cả cặp mũi tên khẽ vẫy về phía cánh kế tiếp — đủ gây chú ý mà không nhấp nháy ồn ào.
+*/
+.edge-beacon--summon .chevron-wrap {
+  color: var(--color-gilt-light);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--accent-primary) 55%, transparent));
+  animation: beacon-summon 2.8s var(--ease-museum) infinite;
 }
 
-.edge-beacon--beckon .chevron-main,
-.edge-beacon--beckon .mobile-cue--next {
-  animation: beacon-beckon 1.8s var(--ease-museum) 0.4s 1 both;
+.edge-beacon--summon .chevron-main {
+  opacity: 1;
+  transform: translateX(3.5px);
+  animation: none;
 }
 
-@keyframes beacon-beckon {
-  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  45% { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--accent-primary) 70%, transparent)); }
+.edge-beacon--summon .chevron-echo {
+  opacity: 0.75;
+  transform: translateX(-3.5px);
+}
+
+.edge-beacon--summon .edge-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) rotate(180deg) translateY(0);
+}
+
+.mobile-cue--summon {
+  color: var(--color-gilt-light);
+  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--accent-primary) 50%, transparent));
+}
+
+.mobile-cue--summon .mobile-cue__chevrons {
+  animation: beacon-summon 2.8s var(--ease-museum) infinite;
+}
+
+@keyframes beacon-summon {
+  0%, 55%, 100% { transform: translateX(0); }
+  28% { transform: translateX(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -348,8 +398,8 @@ function handlePointerLeave() {
     opacity: 0.9;
   }
 
-  .edge-beacon--beckon .chevron-main,
-  .edge-beacon--beckon .mobile-cue--next {
+  .edge-beacon--summon .chevron-wrap,
+  .mobile-cue--summon .mobile-cue__chevrons {
     animation: none;
   }
 }

@@ -14,7 +14,6 @@ const {
   goTo,
   prev,
 } = useExhibitionStage()
-const { isOpen: isGuideOpen } = useWayfindingGuide()
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const activeSlide = computed(() => slides.value[activeIndex.value])
@@ -48,7 +47,6 @@ function handleGoTo(idx: number, event: MouseEvent) {
   <aside
     v-if="isStageMode && slides.length > 0"
     class="corridor-rail fixed top-1/2 left-5 z-30 hidden -translate-y-1/2 flex-col items-start gap-4 lg:flex"
-    :class="{ 'corridor-rail--beckon': isGuideOpen }"
     :aria-label="t('compass.label')"
   >
     <!-- Nét gãy mảnh `‹` quay lại gian trước (đồng bộ với `›` cạnh phải) -->
@@ -257,20 +255,6 @@ function handleGoTo(idx: number, event: MouseEvent) {
   transition-delay: calc(var(--rail-order, 0) * 40ms);
 }
 
-/* ---- Thẻ chú giải đang mở: thước nổi lên trên lớp mờ và sáng khẽ một lần ---- */
-.corridor-rail--beckon {
-  z-index: 76;
-}
-
-.corridor-rail--beckon .rail-spine {
-  animation: rail-beckon 1.8s var(--ease-museum) 0.4s 1 both;
-}
-
-@keyframes rail-beckon {
-  0%, 100% { box-shadow: 0 0 0 transparent; }
-  45% { box-shadow: 0 0 10px color-mix(in oklab, var(--accent-primary) 55%, transparent); }
-}
-
 .text-muted\/80 {
   color: color-mix(in oklab, var(--text-muted) 80%, transparent);
 }
@@ -282,9 +266,6 @@ function handleGoTo(idx: number, event: MouseEvent) {
     transition: none;
   }
 
-  .corridor-rail--beckon .rail-spine {
-    animation: none;
-  }
 }
 
 .mobile-rail {

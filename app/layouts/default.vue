@@ -57,7 +57,7 @@ watch(atmosphere, (mode) => {
     <CursorLight />
     <Vignette />
     <FilmGrain />
-    <WayfindingGuide />
+    <ScrollCue />
     <OpeningVeil />
   </div>
 </template>
