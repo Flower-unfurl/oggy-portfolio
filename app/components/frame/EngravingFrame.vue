@@ -5,16 +5,19 @@ interface Props {
   variant?: EngravingVariant
   /** Tỉ lệ khung cho chế độ Outer L-Mount chứa ảnh/video (vd: '16 / 10', '4 / 5'). */
   aspect?: string
+  /** Dùng chế độ Outer L-Mount cho thẻ nội dung tự do (không ép aspect-ratio, tránh đè chữ). */
+  mount?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'vine',
   aspect: undefined,
+  mount: false,
 })
 
 const meta = computed(() => ENGRAVING_FRAMES[props.variant])
 const isEnclosed = computed(() => props.variant === 'baroque' || props.variant === 'gothic')
-const isOuterMount = computed(() => !isEnclosed.value && Boolean(props.aspect))
+const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) || props.mount))
 </script>
 
 <template>
@@ -57,8 +60,8 @@ const isOuterMount = computed(() => !isEnclosed.value && Boolean(props.aspect))
       decoding="async"
     >
     <div
-      class="engraving-mount__inner relative z-0 overflow-hidden"
-      :style="{ aspectRatio: aspect }"
+      :class="aspect ? 'engraving-mount__inner relative z-0 overflow-hidden' : 'relative z-0'"
+      :style="aspect ? { aspectRatio: aspect } : undefined"
     >
       <slot />
     </div>
@@ -95,8 +98,24 @@ const isOuterMount = computed(() => !isEnclosed.value && Boolean(props.aspect))
 }
 
 .engraving-aperture--baroque {
-  border-top-left-radius: 3.25rem;
-  border-top-right-radius: 3.25rem;
+  clip-path: polygon(
+    28% 0%,
+    72% 0%,
+    80% 4%,
+    83% 10%,
+    87% 25%,
+    89% 45%,
+    96% 51%,
+    100% 55%,
+    100% 100%,
+    0% 100%,
+    0% 55%,
+    4% 51%,
+    11% 45%,
+    13% 25%,
+    17% 10%,
+    20% 4%
+  );
 }
 
 /* Gờ khung ôm ngoài: padding tạo rãnh tối vừa đúng độ dày thân chữ L của từng hoạ tiết */

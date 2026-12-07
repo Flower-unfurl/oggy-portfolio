@@ -117,9 +117,12 @@ onMounted(() => {
         <div class="mx-auto w-full max-w-[290px] sm:max-w-[350px] lg:ml-auto lg:max-w-[385px]">
           <EngravingFrame variant="baroque">
             <ParticleCanvas
-              :src="PAINTINGS['white-peacock'].src"
+              :src="SAMPLE_MEDIA_SLOTS.portraitHero?.src ?? PAINTINGS['white-peacock'].src"
               :alt="t('vestibule.paintingAlt')"
               :aspect="0.72"
+              :focal-x="0.54"
+              :focal-y="0.86"
+              :zoom="1.48"
               mode="load"
             />
           </EngravingFrame>
@@ -173,7 +176,7 @@ onMounted(() => {
         <EngravingFrame
           v-if="featuredVerse"
           variant="floral"
-          class="salon-spread p-7 sm:p-10"
+          class="museum-slate p-7 sm:p-10"
         >
           <OrnamentDivider
             :motif="featuredVerse.motif"
@@ -281,7 +284,7 @@ onMounted(() => {
             >
               <button
                 type="button"
-                class="chapter-card flex w-full items-baseline justify-between gap-3 px-4 py-3 text-left"
+                class="museum-slate museum-slate--interactive group flex w-full items-baseline justify-between gap-3 px-4 py-3 text-left"
                 @click="openFullStory"
               >
                 <span class="font-display text-xl text-accent">{{ ch.numeral }}</span>
@@ -340,23 +343,5 @@ onMounted(() => {
 
 .text-accent {
   color: var(--accent-primary);
-}
-
-.salon-spread {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-elevated);
-}
-
-.chapter-card {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-elevated);
-  transition:
-    transform 160ms var(--ease-ui),
-    border-color 160ms var(--ease-ui);
-}
-
-.chapter-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-primary);
 }
 </style>

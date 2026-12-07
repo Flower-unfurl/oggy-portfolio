@@ -106,7 +106,7 @@ onMounted(() => {
 
         <EngravingFrame
           variant="floral"
-          class="stage-quote-card p-8 sm:p-10"
+          class="museum-slate p-8 sm:p-10"
         >
           <OrnamentDivider
             motif="peacock"
@@ -188,9 +188,16 @@ onMounted(() => {
                 variant="vine"
                 aspect="16 / 10"
               >
-                <MediaSpecimenSlot
-                  kind="screenshot"
+                <ParticleCanvas
+                  v-if="activeEvent.poster"
+                  :key="activeEvent.poster"
                   :src="activeEvent.poster"
+                  :alt="activeEvent.event"
+                  :aspect="16 / 10"
+                />
+                <MediaSpecimenSlot
+                  v-else
+                  kind="screenshot"
                   :label="activeEvent.event"
                   :slot-id="`stage-${activeEvent.order}`"
                   aspect="16 / 10"
@@ -304,11 +311,6 @@ onMounted(() => {
 
 .text-accent {
   color: var(--accent-primary);
-}
-
-.stage-quote-card {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-elevated);
 }
 
 .carousel-btn,

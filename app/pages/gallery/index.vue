@@ -171,14 +171,19 @@ onMounted(() => {
           <article
             v-for="(work, index) in worksList"
             :key="work.path"
-            class="exhibit-card group flex flex-col justify-between p-6"
+            class="museum-slate museum-slate--interactive group relative flex flex-col justify-between overflow-hidden p-7"
           >
-            <div>
+            <span
+              class="museum-watermark absolute top-3 right-4"
+              aria-hidden="true"
+            >{{ toRoman(index + 1) }}</span>
+
+            <div class="relative z-10">
               <div class="flex items-center justify-between gap-2 font-mono text-xs text-muted">
-                <span class="text-accent">{{ toRoman(index + 1) }}</span>
-                <span>{{ work.year }}</span>
+                <span class="tracking-[0.2em] text-accent">{{ toRoman(index + 1) }}</span>
+                <span class="tracking-[0.16em]">{{ work.year }}</span>
               </div>
-              <h3 class="mt-3 font-display text-2xl text-primary transition-colors group-hover:text-accent">
+              <h3 class="mt-4 font-display text-2xl leading-snug text-primary transition-colors duration-200 group-hover:text-accent">
                 {{ work.title }}
               </h3>
               <p class="mt-3 text-sm leading-relaxed text-body">
@@ -186,7 +191,11 @@ onMounted(() => {
               </p>
             </div>
 
-            <div class="mt-6 border-t border-token pt-4">
+            <div class="relative z-10 mt-6 pt-5">
+              <div
+                class="museum-hairline mb-4"
+                aria-hidden="true"
+              />
               <p class="font-mono text-xs text-tech">
                 {{ work.medium.slice(0, 3).join(' · ') }}
               </p>
@@ -195,11 +204,14 @@ onMounted(() => {
               </p>
               <button
                 type="button"
-                class="museum-link mt-4 label-mono"
+                class="museum-link mt-5 label-mono"
                 @click="openWorkDrawer(work as unknown as Record<string, unknown>)"
               >
                 <span>{{ t('gallery.view') }}</span>
-                <span aria-hidden="true">→</span>
+                <span
+                  class="transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >→</span>
               </button>
             </div>
           </article>
@@ -293,21 +305,6 @@ onMounted(() => {
 
 .text-tech {
   color: var(--accent-tech);
-}
-
-.exhibit-card {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-elevated);
-  transition:
-    transform 180ms var(--ease-ui),
-    border-color 180ms var(--ease-ui),
-    box-shadow 180ms var(--ease-ui);
-}
-
-.exhibit-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-primary);
-  box-shadow: var(--shadow-museum);
 }
 
 .mode-btn {

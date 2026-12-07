@@ -8,6 +8,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const route = useRoute()
+const nuxtApp = useNuxtApp()
 const {
   activeIndex,
   direction,
@@ -21,19 +22,40 @@ const { isDrawerOpen } = useCuratorialDrawer()
 
 const WHEEL_COOLDOWN_MS = 650
 const SWIPE_THRESHOLD = 48
+const BACKDROP_SETTLE_MS = 320
 let lastWheelAt = 0
 let touchStartX = 0
 let touchStartY = 0
+let settleTimer: ReturnType<typeof setTimeout> | undefined
+
+const lastWingPath = useState<string>('cartera:last-wing-path', () => '')
+const isBackdropSettling = ref(false)
 
 function isBlocked(): boolean {
   return isFloorplanOpen.value || isCommandOpen.value || isDrawerOpen.value
 }
 
+function parseQuerySlide(q: unknown): number {
+  const raw = Array.isArray(q) ? q[0] : q
+  if (!raw) return 0
+  const parsed = Number.parseInt(String(raw), 10) - 1
+  return !Number.isNaN(parsed) && parsed >= 0 ? parsed : 0
+}
+
 function syncFromRouteQuery() {
-  const s = route.query.s
-  const raw = Array.isArray(s) ? s[0] : s
-  const parsed = raw ? Number.parseInt(raw, 10) - 1 : undefined
-  registerSlides([...props.slides], parsed !== undefined && !Number.isNaN(parsed) ? parsed : 0)
+  registerSlides([...props.slides], parseQuerySlide(route.query.s))
+}
+
+// Trên client sau khi đã hydrate (chuyển cánh SPA): đồng bộ ngay trong setup() để triệt tiêu 100% lỗi chớp slide cũ.
+// Khi SSR / lần hydrate đầu tiên: giữ nguyên trạng thái SSR cho tới onMounted() để tránh hydration mismatch với layout.
+const isClientNav = import.meta.client && !nuxtApp.isHydrating
+if (isClientNav) {
+  syncFromRouteQuery()
+  const currentPath = stripLocalePrefix(route.path)
+  if (lastWingPath.value && lastWingPath.value !== currentPath && !prefersReducedMotion()) {
+    isBackdropSettling.value = true
+  }
+  lastWingPath.value = currentPath
 }
 
 watch(() => props.slides, (nextSlides) => {
@@ -41,14 +63,23 @@ watch(() => props.slides, (nextSlides) => {
 }, { deep: true })
 
 watch(() => route.query.s, (val) => {
-  const raw = Array.isArray(val) ? val[0] : val
-  if (!raw) return
-  const parsed = Number.parseInt(raw, 10) - 1
-  if (!Number.isNaN(parsed)) goTo(parsed)
+  goTo(parseQuerySlide(val))
 })
 
 onMounted(() => {
-  syncFromRouteQuery()
+  if (!isClientNav) {
+    syncFromRouteQuery()
+    lastWingPath.value = stripLocalePrefix(route.path)
+  }
+  if (isBackdropSettling.value) {
+    settleTimer = setTimeout(() => {
+      isBackdropSettling.value = false
+    }, BACKDROP_SETTLE_MS)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (settleTimer) clearTimeout(settleTimer)
 })
 
 function handleWheel(event: WheelEvent) {
@@ -121,7 +152,10 @@ useEventListener('keydown', (event: KeyboardEvent) => {
   >
     <!-- Chừa lề an toàn hai bên cho CorridorRail (trái) và EdgeBeacon (phải) -->
     <div class="stage-viewport relative flex min-h-0 flex-1 items-start overflow-y-auto px-6 py-4 md:items-center md:overflow-hidden md:pr-20 md:pl-8 lg:pr-24 lg:pl-44 xl:pr-28 xl:pl-56">
-      <div class="mx-auto w-full max-w-6xl">
+      <div
+        class="stage-curtain mx-auto w-full max-w-6xl"
+        :class="{ 'stage-curtain--settling': isBackdropSettling }"
+      >
         <Transition
           :name="direction === 'next' ? 'slide-fwd' : 'slide-bwd'"
           mode="out-in"
@@ -142,6 +176,20 @@ useEventListener('keydown', (event: KeyboardEvent) => {
 .stage-viewport {
   scrollbar-width: thin;
   scrollbar-color: var(--surface-border) transparent;
+}
+
+.stage-curtain {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.52s var(--ease-museum),
+    transform 0.58s var(--ease-museum);
+}
+
+.stage-curtain--settling {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
 }
 
 .slide-fwd-enter-active,

@@ -22,7 +22,7 @@ export const ENGRAVING_FRAMES: Record<EngravingVariant, EngravingFrameMeta> = {
     src: '/picture-frame/processed/1.webp',
     aspect: 1000 / 1500,
     singleUseRoom: 'vestibule-hero',
-    inset: { top: '16.5%', right: '21.5%', bottom: '6.5%', left: '21.5%' },
+    inset: { top: '12%', right: '9.5%', bottom: '7.5%', left: '9.5%' },
   },
   gothic: {
     src: '/picture-frame/processed/2.webp',
@@ -65,10 +65,16 @@ export interface MediaSpecimenMeta {
  * Danh sách khung mẫu để OggyKhang dễ dàng thay ảnh chân dung / video demo cá nhân sau này.
  */
 export const SAMPLE_MEDIA_SLOTS: Record<string, MediaSpecimenMeta> = {
+  portraitHero: {
+    slotId: 'portrait-hero',
+    kind: 'portrait',
+    src: '/i-portrait/dpk.jpg',
+    fallbackPainting: '/paintings/white-peacock.webp',
+  },
   portraitSelf: {
     slotId: 'portrait-self',
     kind: 'portrait',
-    src: undefined,
+    src: '/i-portrait/dpk1.jpg',
     fallbackPainting: '/paintings/swan-hands.webp',
   },
   workPipelineVideo: {

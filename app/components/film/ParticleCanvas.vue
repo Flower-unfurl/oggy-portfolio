@@ -1,11 +1,23 @@
+<!--
+  Tranh sắc tố tự tụ hạt khi cuộn/chuyển tới (không có nút Tách hạt / Tụ tranh):
+  - Tự tụ từ các mảnh pixel trong khung thành ảnh sắc nét, sau đó dừng hẳn vòng lặp rAF (0% CPU).
+  - Khi rê chuột lên ảnh đã tụ: phát gợn sóng đồng tâm siêu nhẹ bằng CSS (transform + opacity GPU),
+    độ trễ gần bằng 0 và cực kỳ nhẹ cho trình duyệt.
+-->
 <script setup lang="ts">
 interface Props {
   src: string
   alt: string
   /** Tỉ lệ rộng / cao của tranh. */
   aspect?: number
-  /** 'load': tự tụ khi mở trang + gợn theo con trỏ; 'scroll': tụ dần khi cuộn tới. */
+  /** 'load': tự tụ khi mở/chuyển tới slide; 'scroll': tụ dần khi cuộn tới. */
   mode?: 'load' | 'scroll'
+  /** Điểm tiêu cự ngang (0..1) dùng cho object-position và cắt mẫu hạt. */
+  focalX?: number
+  /** Điểm tiêu cự dọc (0..1) dùng cho object-position và cắt mẫu hạt. */
+  focalY?: number
+  /** Hệ số phóng ảnh (>= 1) để căn chủ thể vào trung tâm khung. */
+  zoom?: number
 }
 
 interface Shard {
@@ -20,12 +32,37 @@ interface Shard {
   phase: number
 }
 
+interface WaterRipple {
+  id: number
+  x: number
+  y: number
+}
+
 const props = withDefaults(defineProps<Props>(), {
   aspect: 0.8,
   mode: 'load',
+  focalX: 0.5,
+  focalY: 0.5,
+  zoom: 1,
 })
 
-const { t } = useI18n()
+const clampedFocalX = computed(() => Math.min(Math.max(props.focalX, 0), 1))
+const clampedFocalY = computed(() => Math.min(Math.max(props.focalY, 0), 1))
+const clampedZoom = computed(() => Math.max(props.zoom, 1))
+
+const imageStyle = computed(() => {
+  const pos = `${(clampedFocalX.value * 100).toFixed(2)}% ${(clampedFocalY.value * 100).toFixed(2)}%`
+  return {
+    objectPosition: pos,
+    ...(clampedZoom.value > 1
+      ? {
+          transform: `scale(${clampedZoom.value})`,
+          transformOrigin: pos,
+        }
+      : {}),
+  }
+})
+
 const { y: scrollY } = useWindowScroll()
 const { height: viewportHeight } = useWindowSize()
 
@@ -33,9 +70,9 @@ const container = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const isVisible = useElementVisibility(container)
 const isReady = ref(false)
-const isScattered = ref(false)
 const settled = ref(false)
 const canAnimate = ref(false)
+const ripples = ref<WaterRipple[]>([])
 
 let shards: Shard[] = []
 let logicalW = 0
@@ -43,15 +80,23 @@ let logicalH = 0
 let currentProgress = 0
 let targetProgress = 0
 let loadProgress = 0
-let pointerX = -9999
-let pointerY = -9999
-let pointerActive = false
 let frameId = 0
 let resizeObserver: ResizeObserver | undefined
 let loadedImage: HTMLImageElement | null = null
+let rippleSeq = 0
+let lastRippleAt = 0
+let lastRippleX = -999
+let lastRippleY = -999
 
 function easeOutCubic(x: number): number {
   return 1 - Math.pow(1 - x, 3)
+}
+
+function stopLoop() {
+  if (frameId) {
+    cancelAnimationFrame(frameId)
+    frameId = 0
+  }
 }
 
 function buildShards() {
@@ -69,8 +114,8 @@ function buildShards() {
   if (!ctx) return
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-  // Lấy mẫu trên canvas phụ kích thước vừa phải để tạo ~2,200–2,800 mảnh sắc tố.
-  const targetCount = logicalW < 420 ? 1200 : 2400
+  // Lấy mẫu vừa phải (~1,100–2,000 mảnh) để tụ mượt 60fps trên mọi thiết bị.
+  const targetCount = logicalW < 420 ? 1100 : 1950
   const cols = Math.max(24, Math.round(Math.sqrt(targetCount * (logicalW / logicalH))))
   const rows = Math.max(24, Math.round(cols * (logicalH / logicalW)))
 
@@ -80,7 +125,28 @@ function buildShards() {
   const octx = offscreen.getContext('2d', { willReadFrequently: true })
   if (!octx) return
 
-  octx.drawImage(loadedImage, 0, 0, cols, rows)
+  // Cắt phủ (object-cover + focal + zoom) khớp tuyệt đối với ảnh <img> bên dưới để không bị giật khi kết thúc.
+  const imgRatio = loadedImage.naturalWidth / Math.max(1, loadedImage.naturalHeight)
+  const boxRatio = cols / Math.max(1, rows)
+  let baseSx = 0
+  let baseSy = 0
+  let baseSw = loadedImage.naturalWidth
+  let baseSh = loadedImage.naturalHeight
+  if (imgRatio > boxRatio) {
+    baseSw = loadedImage.naturalHeight * boxRatio
+    baseSx = (loadedImage.naturalWidth - baseSw) * clampedFocalX.value
+  }
+  else {
+    baseSh = loadedImage.naturalWidth / boxRatio
+    baseSy = (loadedImage.naturalHeight - baseSh) * clampedFocalY.value
+  }
+
+  const swCrop = baseSw / clampedZoom.value
+  const shCrop = baseSh / clampedZoom.value
+  const sxCrop = baseSx + (baseSw - swCrop) * clampedFocalX.value
+  const syCrop = baseSy + (baseSh - shCrop) * clampedFocalY.value
+
+  octx.drawImage(loadedImage, sxCrop, syCrop, swCrop, shCrop, 0, 0, cols, rows)
   const pixels = octx.getImageData(0, 0, cols, rows).data
 
   const cellW = logicalW / cols
@@ -115,7 +181,7 @@ function buildShards() {
       const sy = Math.min(Math.max(spreadY, logicalH * 0.05), logicalH * 0.93)
 
       const distRatio = Math.hypot(hx - cx, hy - cy) / maxDist
-      const delay = distRatio * 0.36
+      const delay = distRatio * 0.34
 
       nextShards.push({
         hx,
@@ -139,7 +205,6 @@ function updateScrollTarget() {
   if (props.mode !== 'scroll' || !container.value || !viewportHeight.value) return
   const rect = container.value.getBoundingClientRect()
   const vh = viewportHeight.value
-  // Bắt đầu tụ khi tranh vào 90% đáy màn hình, hoàn chỉnh khi tâm tranh tới 52% màn hình.
   const center = rect.top + rect.height * 0.5
   const raw = (vh * 0.96 - center) / (vh * 0.46)
   targetProgress = Math.min(Math.max(raw, 0.06), 1)
@@ -148,57 +213,49 @@ function updateScrollTarget() {
 watch([scrollY, viewportHeight], updateScrollTarget)
 
 function drawFrame(time: number) {
-  frameId = requestAnimationFrame(drawFrame)
-  if (!isReady.value || !canvas.value || !isVisible.value) return
+  if (!isReady.value || !canvas.value) {
+    frameId = requestAnimationFrame(drawFrame)
+    return
+  }
+
+  if (!isVisible.value) {
+    frameId = requestAnimationFrame(drawFrame)
+    return
+  }
 
   const ctx = canvas.value.getContext('2d')
   if (!ctx) return
 
-  if (isScattered.value) {
-    targetProgress = 0.05
-  }
-  else if (props.mode === 'load') {
-    loadProgress = Math.min(1, loadProgress + 0.015)
+  if (props.mode === 'load') {
+    loadProgress = Math.min(1, loadProgress + 0.016)
     targetProgress = easeOutCubic(loadProgress)
   }
   else {
     updateScrollTarget()
   }
 
-  currentProgress += (targetProgress - currentProgress) * 0.12
-  const isComplete = !isScattered.value && currentProgress > 0.965 && !pointerActive
-  settled.value = isComplete
-
-  // Khi ảnh đã tụ xong và không có con trỏ khuấy sắc tố, ảnh gốc nét hiện lên thay canvas.
-  if (isComplete) return
+  currentProgress += (targetProgress - currentProgress) * 0.13
+  if (currentProgress > 0.972) {
+    // Tụ xong hoàn toàn -> hiện ảnh gốc sắc nét và dừng hẳn vòng lặp rAF để tiết kiệm CPU/GPU.
+    settled.value = true
+    stopLoop()
+    return
+  }
 
   ctx.clearRect(0, 0, logicalW, logicalH)
   const tSec = time * 0.001
-  const rippleRadius = Math.min(logicalW, logicalH) * 0.22
 
   for (let i = 0; i < shards.length; i++) {
     const shard = shards[i]!
     const localP = Math.min(1, Math.max(0, (currentProgress - shard.delay) / (1 - shard.delay)))
     const eased = easeOutCubic(localP)
 
-    const drift = (1 - eased) * 6
+    const drift = (1 - eased) * 5.5
     const driftX = Math.sin(tSec * 1.4 + shard.phase) * drift
     const driftY = Math.cos(tSec * 1.1 + shard.phase) * drift
 
-    let x = shard.sx + (shard.hx - shard.sx) * eased + driftX
-    let y = shard.sy + (shard.hy - shard.sy) * eased + driftY
-
-    // Tương tác gợn sắc tố dịu nhẹ khi con trỏ đi qua bức tranh.
-    if (pointerActive && eased > 0.65) {
-      const dx = x - pointerX
-      const dy = y - pointerY
-      const dist = Math.hypot(dx, dy)
-      if (dist < rippleRadius && dist > 1) {
-        const force = (1 - dist / rippleRadius) * 18 * eased
-        x += (dx / dist) * force
-        y += (dy / dist) * force
-      }
-    }
+    const x = shard.sx + (shard.hx - shard.sx) * eased + driftX
+    const y = shard.sy + (shard.hy - shard.sy) * eased + driftY
 
     const scale = 0.72 + 0.28 * eased
     ctx.globalAlpha = 0.35 + 0.65 * eased
@@ -206,59 +263,71 @@ function drawFrame(time: number) {
     ctx.fillRect(x, y, shard.w * scale, shard.h * scale)
   }
   ctx.globalAlpha = 1
+  frameId = requestAnimationFrame(drawFrame)
 }
 
-function toggleScatter() {
-  isScattered.value = !isScattered.value
-  if (!isScattered.value && props.mode === 'load') {
-    loadProgress = 0.08
-    currentProgress = 0.08
-  }
+function loadSource(src: string) {
+  stopLoop()
+  isReady.value = false
   settled.value = false
-}
-
-function handlePointerMove(event: PointerEvent) {
-  if (!canvas.value || !hasFinePointer()) return
-  const rect = canvas.value.getBoundingClientRect()
-  pointerX = event.clientX - rect.left
-  pointerY = event.clientY - rect.top
-  pointerActive = true
-  settled.value = false
-}
-
-function handlePointerLeave() {
-  pointerActive = false
-}
-
-onMounted(() => {
-  if (prefersReducedMotion()) return
-  canAnimate.value = true
+  loadProgress = 0.06
+  currentProgress = 0.06
+  targetProgress = 0.06
 
   const image = new Image()
   image.crossOrigin = 'anonymous'
   image.onload = () => {
     loadedImage = image
     buildShards()
-    if (props.mode === 'load') {
-      currentProgress = 0.06
-      loadProgress = 0.06
-    }
-    else {
+    if (props.mode === 'scroll') {
       updateScrollTarget()
       currentProgress = targetProgress
     }
     frameId = requestAnimationFrame(drawFrame)
   }
-  image.src = props.src
+  image.src = src
+}
+
+/** Gợn sóng siêu nhẹ bằng CSS khi rê chuột trên ảnh đã tụ (giới hạn tần suất để cực nhẹ). */
+function spawnRipple(event: PointerEvent) {
+  if (!settled.value || !container.value || prefersReducedMotion() || !hasFinePointer()) return
+  const now = performance.now()
+  if (now - lastRippleAt < 210) return
+
+  const rect = container.value.getBoundingClientRect()
+  const x = event.clientX - rect.left
+  const y = event.clientY - rect.top
+  if (Math.hypot(x - lastRippleX, y - lastRippleY) < 28) return
+
+  lastRippleAt = now
+  lastRippleX = x
+  lastRippleY = y
+
+  const id = ++rippleSeq
+  ripples.value = [...ripples.value.slice(-2), { id, x, y }]
+  setTimeout(() => {
+    ripples.value = ripples.value.filter(r => r.id !== id)
+  }, 900)
+}
+
+watch(() => props.src, (nextSrc) => {
+  if (!canAnimate.value) return
+  loadSource(nextSrc)
+})
+
+onMounted(() => {
+  if (prefersReducedMotion()) return
+  canAnimate.value = true
+  loadSource(props.src)
 
   resizeObserver = new ResizeObserver(() => {
-    if (loadedImage) buildShards()
+    if (loadedImage && !settled.value) buildShards()
   })
   if (container.value) resizeObserver.observe(container.value)
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(frameId)
+  stopLoop()
   resizeObserver?.disconnect()
 })
 </script>
@@ -268,72 +337,67 @@ onBeforeUnmount(() => {
     ref="container"
     class="particle-canvas relative size-full overflow-hidden"
     :style="{ aspectRatio: String(aspect) }"
-    @pointermove="handlePointerMove"
-    @pointerleave="handlePointerLeave"
+    @pointerenter="spawnRipple"
+    @pointermove="spawnRipple"
   >
     <img
       :src="src"
       :alt="alt"
       class="size-full object-cover transition-opacity duration-500 ease-(--ease-museum)"
       :class="canAnimate && isReady && !settled ? 'opacity-0' : 'opacity-100'"
+      :style="imageStyle"
       decoding="async"
     >
     <canvas
-      v-if="canAnimate"
+      v-if="canAnimate && !settled"
       ref="canvas"
-      class="pointer-events-none absolute inset-0 size-full transition-opacity duration-300"
-      :class="settled ? 'opacity-0' : 'opacity-100'"
+      class="pointer-events-none absolute inset-0 size-full"
       aria-hidden="true"
     />
 
-    <button
-      v-if="canAnimate && isReady"
-      type="button"
-      class="particle-toggle"
-      :aria-pressed="isScattered"
-      :title="isScattered ? t('particle.assemble') : t('particle.scatter')"
-      @click="toggleScatter"
-    >
-      <Icon
-        :name="isScattered ? 'ph:arrows-in-simple-light' : 'ph:sparkle-light'"
-        class="size-4"
-        aria-hidden="true"
-      />
-      <span>{{ isScattered ? t('particle.assemble') : t('particle.scatter') }}</span>
-    </button>
+    <!-- Lớp gợn sóng siêu nhẹ thuần CSS khi rê chuột qua tranh -->
+    <span
+      v-for="ripple in ripples"
+      :key="ripple.id"
+      class="water-ripple pointer-events-none absolute"
+      :style="{ left: `${ripple.x}px`, top: `${ripple.y}px` }"
+      aria-hidden="true"
+    />
   </div>
 </template>
 
 <style scoped>
-.particle-toggle {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-glass);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.86;
-  transition:
-    color 150ms var(--ease-ui),
-    border-color 150ms var(--ease-ui),
-    opacity 150ms var(--ease-ui),
-    transform 150ms var(--ease-ui);
+.water-ripple {
+  width: 150px;
+  height: 150px;
+  margin-top: -75px;
+  margin-left: -75px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--accent-primary) 32%, transparent);
+  background: radial-gradient(
+    circle,
+    transparent 52%,
+    color-mix(in oklab, var(--text-primary) 10%, transparent) 78%,
+    transparent 100%
+  );
+  animation: water-ripple-expand 880ms var(--ease-museum) forwards;
+  will-change: transform, opacity;
 }
 
-.particle-toggle:hover {
-  opacity: 1;
-  color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  transform: translateY(-1px);
+@keyframes water-ripple-expand {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.14);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-ripple {
+    display: none;
+  }
 }
 </style>

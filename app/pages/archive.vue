@@ -149,46 +149,48 @@ onMounted(() => {
         <div class="space-y-6">
           <EngravingFrame
             variant="rose"
-            class="letter p-6 sm:p-8"
+            mount
           >
-            <p class="label-mono text-accent">
-              IV · 02 / 03
-            </p>
-            <p class="mt-3 font-verse text-2xl text-primary italic">
-              {{ t('correspondence.salutation') }}
-            </p>
-            <p class="mt-3 text-sm leading-relaxed text-body sm:text-base">
-              {{ t('correspondence.letter') }}
-            </p>
-            <p class="mt-4 font-verse text-2xl text-accent italic">
-              {{ t('correspondence.signoff') }} {{ SITE.name }}
-            </p>
+            <div class="museum-slate p-6 sm:p-8">
+              <p class="label-mono text-accent">
+                IV · 02 / 03
+              </p>
+              <p class="mt-3 font-verse text-2xl text-primary italic">
+                {{ t('correspondence.salutation') }}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-body sm:text-base">
+                {{ t('correspondence.letter') }}
+              </p>
+              <p class="mt-4 font-verse text-2xl text-accent italic">
+                {{ t('correspondence.signoff') }} {{ SITE.name }}
+              </p>
 
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a
-                :href="`mailto:${SITE.email}`"
-                class="museum-btn-primary label-mono"
-              >
-                <Icon
-                  name="ph:envelope-simple-light"
-                  class="size-4"
-                  aria-hidden="true"
-                />
-                <span>{{ t('correspondence.write') }}</span>
-              </a>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a
+                  :href="`mailto:${SITE.email}`"
+                  class="museum-btn-primary label-mono"
+                >
+                  <Icon
+                    name="ph:envelope-simple-light"
+                    class="size-4"
+                    aria-hidden="true"
+                  />
+                  <span>{{ t('correspondence.write') }}</span>
+                </a>
 
-              <button
-                type="button"
-                class="vintage-btn label-mono"
-                @click="copyAddress"
-              >
-                <Icon
-                  :name="copied ? 'ph:check-light' : 'ph:copy-light'"
-                  class="size-4"
-                  aria-hidden="true"
-                />
-                <span>{{ copied ? t('correspondence.copiedEmail') : t('correspondence.copyEmail') }}</span>
-              </button>
+                <button
+                  type="button"
+                  class="vintage-btn label-mono"
+                  @click="copyAddress"
+                >
+                  <Icon
+                    :name="copied ? 'ph:check-light' : 'ph:copy-light'"
+                    class="size-4"
+                    aria-hidden="true"
+                  />
+                  <span>{{ copied ? t('correspondence.copiedEmail') : t('correspondence.copyEmail') }}</span>
+                </button>
+              </div>
             </div>
           </EngravingFrame>
 
@@ -289,11 +291,5 @@ onMounted(() => {
 
 .text-accent {
   color: var(--accent-primary);
-}
-
-.letter {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-elevated);
-  box-shadow: var(--shadow-museum);
 }
 </style>

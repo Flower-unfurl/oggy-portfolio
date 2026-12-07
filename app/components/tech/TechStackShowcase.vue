@@ -43,11 +43,11 @@ const GROUPS: readonly { key: GroupKey, icon: string, items: readonly string[] }
       </p>
     </div>
 
-    <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       <article
         v-for="group in GROUPS"
         :key="group.key"
-        class="skill-col pt-6"
+        class="museum-slate museum-slate--interactive p-5"
       >
         <div class="flex items-center gap-3 text-accent">
           <Icon
@@ -81,10 +81,6 @@ const GROUPS: readonly { key: GroupKey, icon: string, items: readonly string[] }
 <style scoped>
 .border-token {
   border-color: var(--surface-border);
-}
-
-.skill-col {
-  border-top: 1px solid var(--surface-border);
 }
 
 .text-primary {
