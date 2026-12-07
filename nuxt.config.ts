@@ -1,5 +1,40 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+
+/** Tranh nền và khung chạm khắc: hầu như không đổi. */
+const CACHE_DECOR = 'public, max-age=604800, stale-while-revalidate=2592000'
+/** Ảnh dự án, sự kiện: có thể được thay cùng tên, nên hạn ngắn hơn. */
+const CACHE_CONTENT = 'public, max-age=86400, stale-while-revalidate=604800'
+
+/** Thư mục nội dung có trang chi tiết riêng `[slug]`, kèm tiền tố đường dẫn của trang đó. */
+const DETAIL_COLLECTIONS = [
+  { dir: 'stages', prefix: '/stage' },
+  { dir: 'gallery', prefix: '/gallery' },
+  { dir: 'journal', prefix: '/journal' },
+] as const
+
+/**
+ * Liệt kê mọi trang chi tiết để prerender. Không trông vào crawler: các link tới trang chi tiết
+ * nằm trong slide chưa hiển thị ở HTML tĩnh, nên crawler không thấy. Thiếu bản prerender,
+ * trình duyệt phải tải cả SQLite WASM (~400 KB) mới mở được trang chi tiết.
+ */
+function detailRoutes(): string[] {
+  const contentDir = fileURLToPath(new URL('./content/', import.meta.url))
+  const locales = [{ code: 'vi', prefix: '' }, { code: 'en', prefix: '/en' }]
+
+  return locales.flatMap(locale => DETAIL_COLLECTIONS.flatMap(({ dir, prefix }) => {
+    try {
+      return readdirSync(`${contentDir}${locale.code}/${dir}`)
+        .filter(file => file.endsWith('.md'))
+        .map(file => `${locale.prefix}${prefix}/${file.replace(/\.md$/, '')}`)
+    }
+    catch {
+      return []
+    }
+  }))
+}
 
 export default defineNuxtConfig({
   modules: [
@@ -47,12 +82,23 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: 'native' },
   },
 
+  // Vercel mặc định bắt file trong public/ hỏi lại server mỗi lần (max-age=0), nên mỗi lần đổi cánh
+  // tranh nền phải chờ thêm một lượt mạng (~1s đo trên production). Tên file không có hash,
+  // nên giữ hạn vừa phải và dùng stale-while-revalidate để ảnh được thay vẫn tự cập nhật.
+  routeRules: {
+    '/paintings/**': { headers: { 'cache-control': CACHE_DECOR } },
+    '/picture-frame/**': { headers: { 'cache-control': CACHE_DECOR } },
+    '/i-portrait/**': { headers: { 'cache-control': CACHE_CONTENT } },
+    '/ii-stage/**': { headers: { 'cache-control': CACHE_CONTENT } },
+    '/iii-gallery/**': { headers: { 'cache-control': CACHE_CONTENT } },
+  },
+
   compatibilityDate: '2025-07-15',
 
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/en'],
+      routes: ['/', '/en', ...detailRoutes()],
     },
   },
 

@@ -3,6 +3,14 @@ const { t } = useI18n()
 const { atmosphere, applyDom } = useAtmosphere()
 const { isStageMode } = useExhibitionStage()
 const { state: pixelTransition } = useStagePixelTransition()
+const { isSwapping } = useLocaleSwap()
+
+/** Hai trạng thái loại trừ nhau: hạt pixel che trang khi mở recap, hoặc mực chữ nhạt đi khi đổi ngôn ngữ. */
+const mainClass = computed(() => {
+  if (pixelTransition.value.phase === 'dispersing') return 'duration-500 opacity-0 blur-[5px] scale-[0.985]'
+  if (isSwapping.value) return 'duration-[320ms] opacity-35'
+  return 'duration-[320ms]'
+})
 
 onMounted(() => {
   applyDom(atmosphere.value)
@@ -34,8 +42,8 @@ watch(atmosphere, (mode) => {
 
     <main
       id="main"
-      class="relative z-10 transition-[opacity,filter,transform] duration-500 ease-(--ease-museum)"
-      :class="pixelTransition.phase === 'dispersing' ? 'opacity-0 blur-[5px] scale-[0.985]' : ''"
+      class="relative z-10 transition-[opacity,filter,transform] ease-(--ease-museum) motion-reduce:transition-none"
+      :class="mainClass"
     >
       <slot />
     </main>
@@ -49,6 +57,7 @@ watch(atmosphere, (mode) => {
     <CursorLight />
     <Vignette />
     <FilmGrain />
+    <OpeningVeil />
   </div>
 </template>
 

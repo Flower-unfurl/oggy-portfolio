@@ -1,10 +1,10 @@
 <!--
   Lớp phủ Canvas chuyển cảnh tách hạt pixel (Phương án 2 cho II · My Stage):
-  1. Dispersing (~640ms): Tách tiêu đề sự kiện hiện tại thành các hạt pixel màu ngà & đồng cổ
+  1. Dispersing (tối thiểu ~1.1s, tới khi trang đích render xong): Tách tiêu đề sự kiện hiện tại thành các hạt pixel màu ngà & đồng cổ
      chậm rãi toả ra trong không gian tối.
-  2. Converging (~1050ms): Đo chính xác vị trí và từng dòng chữ của heading `[data-stage-heading]`
+  2. Converging (~1.7s): Đo chính xác vị trí và từng dòng chữ của heading `[data-stage-heading]`
      trên trang `/stage/[slug]`, sau đó kéo các hạt pixel từ không trung hội tụ thành từng nét chữ.
-  3. Settling (~420ms): Heading thật mờ hiện đè khớp khít trong khi các hạt tan biến êm ái.
+  3. Settling (~0.65s): Heading thật mờ hiện đè khớp khít trong khi các hạt tan biến êm ái.
 -->
 <script setup lang="ts">
 interface PixelParticle {
@@ -29,12 +29,17 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const canvasOpacity = ref(1)
 
 let rafId = 0
+let lastFrameAt = 0
 let particles: PixelParticle[] = []
 let convergeStart = 0
 let settleStart = 0
 
-const CONVERGE_DURATION_MS = 1080
-const SETTLE_DURATION_MS = 420
+const CONVERGE_DURATION_MS = 1700
+const SETTLE_DURATION_MS = 650
+/** Khung chuẩn (ms) mà vận tốc hạt được hiệu chỉnh theo; dùng để quy đổi về thời gian thật. */
+const REFERENCE_FRAME_MS = 1000 / 60
+/** Bước thời gian tối đa mỗi khung (ms): tránh nhảy cóc sau khi tab bị ẩn. */
+const MAX_FRAME_MS = 50
 const MAX_PARTICLES = 1500
 
 function readPalette(): [string, string, string] {
@@ -283,15 +288,20 @@ function renderFrame(now: number) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, w, h)
 
+  // Quy đổi về nhịp 60Hz để màn hình 120Hz không làm hạt bay nhanh gấp đôi.
+  const step = Math.min(now - lastFrameAt, MAX_FRAME_MS) / REFERENCE_FRAME_MS
+  lastFrameAt = now
+
   const phase = state.value.phase
 
   if (phase === 'dispersing') {
     for (const p of particles) {
       // Chuyển động toả hạt chậm rãi, giảm tốc dần tạo cảm giác bồng bềnh.
-      p.vx *= 0.985
-      p.vy *= 0.985
-      p.x += p.vx + Math.sin(now * 0.003 + p.driftPhase) * 0.28
-      p.y += p.vy + Math.cos(now * 0.0025 + p.driftPhase) * 0.22
+      const damping = Math.pow(0.985, step)
+      p.vx *= damping
+      p.vy *= damping
+      p.x += (p.vx + Math.sin(now * 0.002 + p.driftPhase) * 0.24) * step
+      p.y += (p.vy + Math.cos(now * 0.0017 + p.driftPhase) * 0.18) * step
 
       ctx.globalAlpha = p.alpha
       ctx.fillStyle = p.color
@@ -304,8 +314,8 @@ function renderFrame(now: number) {
     for (const p of particles) {
       if (convergeStart === 0) {
         // Giữ nhịp trôi êm trong lúc đợi heading đích mount.
-        p.x += p.vx * 0.35
-        p.y += p.vy * 0.35
+        p.x += p.vx * 0.35 * step
+        p.y += p.vy * 0.35 * step
       }
       else {
         const localT = Math.min(1, Math.max(0, (rawElapsed - p.delay) / (1 - p.delay)))
@@ -356,6 +366,7 @@ watch(
       settleStart = 0
       canvasOpacity.value = 1
       seedDispersingParticles()
+      lastFrameAt = performance.now()
       rafId = requestAnimationFrame(renderFrame)
     }
     else if (phase === 'converging') {

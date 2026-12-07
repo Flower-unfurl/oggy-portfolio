@@ -91,8 +91,16 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
 
 <style scoped>
 .engraving-art {
-  filter: var(--frame-filter);
+  filter: var(--frame-filter) drop-shadow(0 0 0 transparent);
   transition: filter 1.1s var(--ease-museum);
+}
+
+/* Đèn trưng bày rọi vào tranh thì nét khắc của khung cũng ánh lên (plan/06 · v4.1). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .engraving-enclosed:has(.particle-canvas--lit) .engraving-art,
+  .engraving-mount:has(.particle-canvas--lit) .engraving-art {
+    filter: var(--frame-filter) drop-shadow(0 0 6px color-mix(in oklab, var(--accent-primary) 45%, transparent));
+  }
 }
 
 .engraving-aperture {
@@ -173,5 +181,17 @@ const isOuterMount = computed(() => !isEnclosed.value && (Boolean(props.aspect) 
   transition:
     background-color 1.1s var(--ease-museum),
     border-color 0.9s var(--ease-museum);
+}
+
+/*
+  Khi tranh còn đang tụ hạt, ô tranh trong suốt để hạt trôi thẳng trên tường, không lộ khối nền thô.
+  Nền và gờ viền chỉ hiện cùng lúc hạt hoà vào ảnh, như đèn tủ trưng bày vừa bật (plan/06 · v4.2).
+  Tắt ngay (không transition) để khối nền không mờ dần trước mắt người xem lúc mới vào slide.
+*/
+.engraving-aperture:has(> * > .particle-canvas:is([data-phase='waiting'], [data-phase='assembling'])),
+.engraving-mount__inner:has(> .particle-canvas:is([data-phase='waiting'], [data-phase='assembling'])) {
+  border-color: transparent;
+  background-color: transparent;
+  transition: none;
 }
 </style>

@@ -2,16 +2,49 @@
   Panoramic Camera Pan trên nền tranh sơn dầu:
   Giữ nguyên một bức tranh sắc nét cho mỗi Tab và lia ống kính mượt qua từng vùng tranh
   khi người xem chuyển slide (1 -> 2 -> 3), giữ tương phản cao nhờ lớp phủ chiaroscuro.
+  Đổi cánh: giữ tranh cũ cho tới khi tranh mới đã giải mã xong rồi mới hoà sang (plan/06 · v4.2),
+  và tải ngầm tranh của các cánh khác lúc trình duyệt rảnh.
 -->
 <script setup lang="ts">
+import type { RoomKey } from '~/utils/rooms'
+
+/** Chờ tranh mới tối đa chừng này; quá hạn thì vẫn chuyển, để nền không đứng yên ở cánh cũ. */
+const BACKDROP_WAIT_MS = 1500
+
 const route = useRoute()
 const { atmosphere } = useAtmosphere()
 const { activeIndex } = useExhibitionStage()
+const { isLifted: isVeilLifted } = useOpeningVeil()
+const { preloadWithin, warm } = useImagePreload()
 
-const backdrop = computed(() => {
-  const room = findRoom(stripLocalePrefix(route.path))
-  return BACKDROPS[room?.key ?? 'portrait']
+function sourceOf(key: RoomKey): string {
+  const target = BACKDROPS[key]
+  const art = PAINTINGS[target.painting]
+  return target.useBlur ? art.blurSrc : art.src
+}
+
+const roomKey = computed<RoomKey>(() => findRoom(stripLocalePrefix(route.path))?.key ?? 'portrait')
+
+/** Cánh đang hiển thị trên nền; đi sau `roomKey` một nhịp, chờ tranh mới sẵn sàng. */
+const shownKey = ref<RoomKey>(roomKey.value)
+let swapTicket = 0
+
+watch(roomKey, async (key) => {
+  const ticket = ++swapTicket
+  await preloadWithin(sourceOf(key), BACKDROP_WAIT_MS)
+  // Người xem đã đi tiếp sang cánh khác trong lúc chờ: bỏ lượt đổi cũ.
+  if (ticket === swapTicket) shownKey.value = key
 })
+
+// Tải trước tranh của các cánh còn lại, cánh kề bên trước, chỉ sau khi rèm đã nâng.
+watch(isVeilLifted, (lifted) => {
+  if (!lifted) return
+  const key = roomKey.value
+  const order = [nextRoom(key).key, prevRoom(key).key, ...ROOMS.map(room => room.key)]
+  warm([...new Set(order)].filter(other => other !== key).map(sourceOf))
+}, { immediate: true })
+
+const backdrop = computed(() => BACKDROPS[shownKey.value])
 
 const painting = computed(() => PAINTINGS[backdrop.value.painting])
 const layerKey = computed(() => `${backdrop.value.painting}-${backdrop.value.focus}-${backdrop.value.tone}`)

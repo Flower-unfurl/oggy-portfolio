@@ -151,7 +151,10 @@ useEventListener('keydown', (event: KeyboardEvent) => {
     @touchend.passive="handleTouchEnd"
   >
     <!-- Chừa lề an toàn hai bên cho CorridorRail (trái) và EdgeBeacon (phải) -->
-    <div class="stage-viewport relative flex min-h-0 flex-1 items-start overflow-y-auto px-6 py-4 md:items-center md:overflow-hidden md:pr-20 md:pl-8 lg:pr-24 lg:pl-44 xl:pr-28 xl:pl-56">
+    <div
+      data-reading-root
+      class="stage-viewport relative flex min-h-0 flex-1 items-start overflow-y-auto px-6 py-4 md:items-center md:overflow-hidden md:pr-20 md:pl-8 lg:pr-24 lg:pl-44 xl:pr-28 xl:pl-56"
+    >
       <div
         class="stage-curtain mx-auto w-full max-w-6xl"
         :class="{ 'stage-curtain--settling': isBackdropSettling }"
