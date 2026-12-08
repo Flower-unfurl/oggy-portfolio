@@ -66,11 +66,9 @@ onMounted(() => {
       <div>
         <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="label-mono text-accent">
-              III · {{ t('rooms.gallery.alt') }}
-            </p>
+            <WingEyebrow room="gallery" />
             <h1 class="mask-reveal mt-2 font-display text-3xl text-primary sm:text-4xl md:text-5xl">
-              {{ t('rooms.gallery.name') }}
+              {{ t('slides.gallery.topology') }}
             </h1>
           </div>
           <p class="max-w-md font-verse text-lg text-muted italic sm:text-xl">
@@ -89,9 +87,7 @@ onMounted(() => {
       <div v-if="activeWork">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-token pb-4">
           <div>
-            <p class="label-mono text-accent">
-              III · 02 / 02 · {{ t('gallery.showcaseEyebrow') }}
-            </p>
+            <WingEyebrow room="gallery" />
             <h2 class="mt-1.5 font-display text-2xl text-primary sm:text-3xl">
               {{ t('gallery.showcaseTitle') }}
             </h2>

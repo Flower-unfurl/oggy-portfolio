@@ -52,9 +52,7 @@ onMounted(() => {
     <template #slide-1>
       <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p class="label-mono text-accent">
-            {{ t('stage.eyebrow') }}
-          </p>
+          <WingEyebrow room="stage" />
           <h1 class="mask-reveal mt-4 font-display text-4xl leading-[1.08] text-primary sm:text-5xl md:text-6xl">
             {{ t('stage.title') }}
           </h1>
@@ -127,9 +125,7 @@ onMounted(() => {
       <div v-if="activeEvent">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-token pb-5">
           <div>
-            <p class="label-mono text-accent">
-              II · 02 / 02
-            </p>
+            <WingEyebrow room="stage" />
             <h2 class="mt-2 font-display text-3xl text-primary sm:text-4xl">
               {{ t('stage.carouselTitle') }}
             </h2>

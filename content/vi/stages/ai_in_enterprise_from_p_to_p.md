@@ -4,7 +4,7 @@ description: "Phiên mở màn Session 1 (From Prototype to Production) thuộc 
 order: 2
 event: Cloud Mastery · AI in Enterprise
 date: "2026"
-location: Đại học FPT (FPT University), TP.HCM
+location: Tầng 26, Bitexco Financial Tower, TP.HCM
 audience: 100+ sinh viên & kỹ sư cộng đồng AWS
 role: Opening Speaker · Session 1 (From Prototype to Production)
 poster: /ii-stage/Ai-from-prototype-to-product/6C7A2008.JPG
@@ -26,8 +26,8 @@ Trong chuỗi sự kiện **AI in Enterprise** thuộc chương trình **Cloud M
 
 1. **Session 1 — From Prototype to Production (Khang Dương Phúc)**: Đặt nền móng tư duy kiến trúc và 4 trụ cột vận hành bắt buộc khi đưa AI ra môi trường thật.
 2. **Session 2 — Enterprise Challenges Through Real Cases (Phương Huyền Trần)**: Phân tích các bài toán thực tế từ *Cox Automotive* (rút ngắn thời gian định giá sửa chữa từ 8–48 giờ xuống ~30 phút với 17 giải pháp production) và *Mobileye* (tự động hóa xử lý ticket qua MCP trên hạ tầng on-premises).
-3. **Session 3 — Shared Platforms & Amazon Bedrock AgentCore (Lam Anh Nguyễn)**: Bài học từ *Duolingo* về việc chuẩn hóa nền tảng dùng chung thay vì để từng đội ngũ tự xây dựng lại runtime, tool integration và monitoring.
-4. **Session 4 — AgentCore Components & Real Application (An Khương Huỳnh & Team)**: Mổ xẻ 4 mảnh ghép cốt lõi (**Gateway, Identity, Memory, Observability**) kết nối cùng ReAct, RAG, Human-in-the-loop và Langfuse theo triết lý: **Build – Control – Operate**.
+3. **Session 3 — Shared Platforms & Amazon Bedrock AgentCore (Lâm Anh Nguyễn)**: Bài học từ *Duolingo* về việc chuẩn hóa nền tảng dùng chung thay vì để từng đội ngũ tự xây dựng lại runtime, tool integration và monitoring.
+4. **Session 4 — AgentCore Components & Real Application (An Khương Huỳnh & Quốc Bảo Nguyễn)**: Mổ xẻ 4 mảnh ghép cốt lõi (**Gateway, Identity, Memory, Observability**) kết nối cùng ReAct, RAG, Human-in-the-loop và Langfuse theo triết lý: **Build – Control – Operate**.
 
 Với vai trò là người mở màn ở **Session 1**, mục tiêu của tôi là giúp các kỹ sư trẻ nhìn xuyên qua lớp hào nhoáng của một bản demo chạy local để thấy rõ **khoảng cách thực sự giữa Prototype và Production**.
 
@@ -117,8 +117,7 @@ Kết nối phần nền tảng của Session 1 với bức tranh tổng thể c
 Đứng trên sân khấu tại **Đại học FPT** trong chuỗi **Cloud Mastery** để chia sẻ về kiến trúc AI cấp doanh nghiệp là một cột mốc đáng nhớ trên hành trình làm kỹ thuật của tôi. Thành công của buổi chia sẻ này không đến từ nỗ lực của riêng một cá nhân, mà là kết quả của sự đồng hành và hỗ trợ tuyệt vời từ cả tập thể:
 
 - **Trường Đại học FPT (FPT University)**: Cảm ơn quý thầy cô và ban tổ chức đã tạo điều kiện cho chuỗi chương trình *Cloud Mastery*, mở ra không gian kết nối kiến thức thực chiến giữa sinh viên và cộng đồng kỹ sư Cloud.
-- **Các đồng đội và đồng diễn giả**: **Phương Huyền Trần**, **Lam Anh Nguyễn**, và **An Khương Huỳnh** — cảm ơn mọi người đã cùng nhau xâu chuỗi một câu chuyện kiến trúc liền mạch, sâu sắc từ lớp vận hành bên ngoài vào tận lõi của AgentCore.
-- **Nguyễn Trịnh Tường Vi**: Cảm ơn sự đồng hành sát cánh trong việc xây dựng kịch bản (script) và cấu trúc hóa tư duy truyền đạt theo phương pháp Feynman để những khái niệm kiến trúc phức tạp trở nên gần gũi và dễ tiếp cận nhất với khán giả.
-- **Anh Bảo Châu Lê Từ (Bao Chau Le Tu)**: Cảm ơn anh đã ghi lại những khoảnh khắc vô cùng ý nghĩa và tràn đầy năng lượng trên sân khấu hôm đó.
+- **Các đồng đội và đồng diễn giả**: **Phương Huyền Trần**, **Lâm Anh Nguyễn**, **Quốc Bảo Nguyễn** và **An Khương Huỳnh** — cảm ơn mọi người đã cùng nhau xâu chuỗi một câu chuyện kiến trúc liền mạch, sâu sắc từ lớp vận hành bên ngoài vào tận lõi của AgentCore.
+- **Anh Lê Tú Bảo Châu**: Cảm ơn anh đã ghi lại những khoảnh khắc vô cùng ý nghĩa và tràn đầy năng lượng trên sân khấu hôm đó.
 
 Cảm ơn tất cả các bạn sinh viên và người tham dự đã ở lại đến phút cuối cùng, đặt những câu hỏi sắc bén và cùng chúng tôi đào sâu vào câu hỏi lớn của kỷ nguyên mới: *Làm sao để AI thực sự sẵn sàng cho doanh nghiệp?*

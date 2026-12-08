@@ -7,7 +7,7 @@
       "summary": "Điểm khởi đầu của bảo tàng: Tiền sảnh, triết lý Thiên nga & Chim công, kỹ năng DevOps và 7 chương tự sự."
     },
     "stage": {
-      "short": "My Stage",
+      "short": "Trình diễn",
       "name": "My Stage",
       "alt": "Speaker & Community",
       "summary": "Những sân khấu tôi đứng chia sẻ cùng cộng đồng IT, workshop AWS và kỷ niệm làm diễn giả."
@@ -19,9 +19,9 @@
       "summary": "Sơ đồ kiến trúc AWS sống động, tác phẩm chủ lực và hồ sơ kỹ thuật các dự án."
     },
     "archive": {
-      "short": "Thư khố",
-      "name": "Thư khố & Liên hệ",
-      "alt": "Notes & Contact",
+      "short": "Thư ngỏ",
+      "name": "Thư ngỏ & Liên hệ",
+      "alt": "Letters & Contact",
       "summary": "Ghi chép kỹ thuật, liên hệ tuyển dụng, tải CV song ngữ và một khoảng dừng bất ngờ ở cuối hành trình."
     }
   },
@@ -89,14 +89,12 @@
     "storySubtitle": "Hành trình từ những dòng cấu hình lặng lẽ đến tư duy kiến trúc."
   },
   "vestibule": {
-    "eyebrow": "Bảo tàng cá nhân · Kỹ thuật & Thi ca",
     "headlineRole": "Kỹ sư DevOps kiến tạo hạ tầng tĩnh lặng và giao diện giàu cảm xúc.",
     "enter": "Khám phá My Stage",
     "openFloorplan": "Mở Sơ đồ",
     "commandHint": "Cuộn xuống để xem triết lý · Ctrl + K để mở bảng lệnh",
     "hint": "Mỗi cánh phòng là một lát cắt giữa nghệ thuật cổ điển và kỹ thuật hệ thống.",
     "paintingAlt": "Chân dung Dương Phúc Khang (OggyKhang) trước biển đêm",
-    "salonEyebrow": "Ẩn dụ cốt lõi · Thiên nga & Chim công",
     "salonTitle": "Tĩnh lặng dưới mặt hồ, rực rỡ trên sân khấu",
     "swanTitle": "Thiên nga — Hệ thống vận hành",
     "swanDesc": "Những dòng Terraform, quy trình CI/CD và cụm ECS chạy bền bỉ phía sau hậu trường, để bề mặt sản phẩm luôn êm ả.",
@@ -105,7 +103,6 @@
   },
   "portrait": {
     "intro": "Một bức chân dung bằng tư duy vận hành, năng lực đám mây và câu chuyện nghề nghiệp.",
-    "specimenTitle": "Khung chân dung cá nhân",
     "specimenSubtitle": "Sẵn sàng thay ảnh chân dung thật của OggyKhang",
     "summaryRole": "Vị trí mục tiêu",
     "summaryRoleValue": "DevOps / Cloud Engineer",
@@ -120,7 +117,6 @@
     "skillsTitle": "Năng lực Kỹ thuật & Hệ thống"
   },
   "stage": {
-    "eyebrow": "II · My Stage · Diễn giả & Cộng đồng",
     "title": "Bước ra ánh sáng, chia sẻ điều mình tin tưởng",
     "intro": "Sân khấu không chỉ là nơi trình bày kỹ thuật — đó là nơi những bài học vận hành thực tế được lan tỏa thành giá trị chung cho cộng đồng IT.",
     "statTalks": "Sự kiện chia sẻ",
@@ -208,7 +204,6 @@
   "gallery": {
     "intro": "Mỗi dự án là một hiện vật kỹ thuật — mở ngăn kéo để lật xem cả Câu chuyện lẫn Bản vẽ hạ tầng.",
     "flagshipBadge": "Tác phẩm chủ lực",
-    "showcaseEyebrow": "3 Dự án Tiêu biểu",
     "showcaseTitle": "Phòng trưng bày Dự án",
     "prevWork": "Dự án trước",
     "nextWork": "Dự án tiếp theo",
@@ -239,7 +234,6 @@
     "matrixColAction": "Khám phá"
   },
   "oracle": {
-    "eyebrow": "Phòng Chiêm Nghiệm · Trò chơi Cuối hành trình",
     "title": "Chọn một khung tranh đang úp mặt",
     "subtitle": "Lật mở một kiệt tác ngẫu nhiên để đọc lời phân tích hội họa ngắn và một câu chiêm nghiệm dành riêng cho bạn.",
     "cardLabel": "Khung bí ẩn {numeral}",
@@ -292,10 +286,10 @@
   },
   "journal": {
     "intro": "Những ghi chép kỹ thuật viết giữa các lần triển khai và chiêm nghiệm về cái đẹp.",
-    "empty": "Thư khố còn trống. Những trang đầu tiên đang được viết.",
+    "empty": "Chưa có lá thư nào được gửi đi. Những trang đầu tiên đang được viết.",
     "read": "Đọc trong bảng đọc",
-    "back": "Trở lại Thư khố & Liên hệ",
-    "backToExhibit": "Trở lại Thư khố",
+    "back": "Trở lại Thư ngỏ & Liên hệ",
+    "backToExhibit": "Trở lại Thư ngỏ",
     "readingRoom": "Phòng đọc"
   },
   "correspondence": {
@@ -307,9 +301,8 @@
     "copyEmail": "Sao chép địa chỉ",
     "copiedEmail": "Đã sao chép!",
     "elsewhere": "Kênh kết nối",
-    "cv": "Hồ sơ năng lực (CV)",
-    "cvVi": "Tải CV tiếng Việt",
-    "cvEn": "Tải CV tiếng Anh",
+    "downloadCv": "Tải CV (PDF)",
+    "newTab": "mở trong thẻ mới",
     "paintingAlt": "Đôi tay vươn lên giữa bầy thiên nga trắng"
   },
   "error": {

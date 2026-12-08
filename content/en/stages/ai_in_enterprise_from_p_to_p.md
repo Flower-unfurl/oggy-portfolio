@@ -4,7 +4,7 @@ description: "Opening Session 1 of the Cloud Mastery: AI in Enterprise series at
 order: 2
 event: Cloud Mastery · AI in Enterprise
 date: "2026"
-location: FPT University, Ho Chi Minh City
+location: 26th Floor, Bitexco Financial Tower, HCMC
 audience: 100+ students & AWS community builders
 role: Opening Speaker · Session 1 (From Prototype to Production)
 poster: /ii-stage/Ai-from-prototype-to-product/6C7A2008.JPG
@@ -27,7 +27,7 @@ As part of the **AI in Enterprise** workshop series under FPT University's **Clo
 1. **Session 1 — From Prototype to Production (Khang Duong Phuc)**: Establishing the foundational engineering mindset and the four non-negotiable operational pillars required to take AI into production.
 2. **Session 2 — Enterprise Challenges Through Real Cases (Phuong Huyen Tran)**: Dissecting real-world production transformations at *Cox Automotive* (deploying 17 solutions on a shared security foundation and cutting fleet repair estimates from 8–48 hours down to ~30 minutes) and *Mobileye* (automating ticket resolution via MCP while keeping legacy ticketing systems on-premises).
 3. **Session 3 — Shared Platforms & Amazon Bedrock AgentCore (Lam Anh Nguyen)**: Analyzing the *Duolingo* case study on why centralizing agent runtime, tool integration, and monitoring prevents engineering teams from reinventing infrastructure at the expense of business logic.
-4. **Session 4 — AgentCore Components & Real Application (An Khuong Huynh & Team)**: Breaking down the four core building blocks (**Gateway, Identity, Memory, Observability**) integrated with ReAct, RAG, Human-in-the-loop, and Langfuse around three guiding principles: **Build, Control, Operate**.
+4. **Session 4 — AgentCore Components & Real Application (An Khuong Huynh & Quoc Bao Ngguyen)**: Breaking down the four core building blocks (**Gateway, Identity, Memory, Observability**) integrated with ReAct, RAG, Human-in-the-loop, and Langfuse around three guiding principles: **Build, Control, Operate**.
 
 As the opening speaker for **Session 1**, my mission was to look past the surface appeal of a local demo and examine what separates a clever laptop prototype from an enterprise system a business can genuinely trust.
 
@@ -117,8 +117,7 @@ Bridging Session 1's foundational principles with the broader workshop architect
 Stepping onto the stage at **FPT University** for the **Cloud Mastery** series to share insights on enterprise AI architecture was a deeply meaningful milestone in my engineering journey. Bringing this session to life was truly a collaborative effort:
 
 - **FPT University**: Sincere thanks to the faculty and organizers for hosting the *Cloud Mastery* series and fostering a bridge between academic learning and real-world cloud engineering.
-- **Fellow Speakers & Teammates**: **Phuong Huyen Tran**, **Lam Anh Nguyen**, and **An Khuong Huynh**—thank you for weaving together a cohesive, deeply technical narrative that took the audience from outer operational architecture straight into the internals of AgentCore.
-- **Nguyen Trinh Tuong Vi**: A special thank you for collaborating on the speaker script and refining the Feynman-style analogies that translated dense cloud and AI concepts into an engaging, accessible story for the audience.
-- **Anh Bao Chau Le Tu**: Big thanks for capturing these memorable moments on stage.
+- **Fellow Speakers & Teammates**: **Phuong Huyen Tran**, **Lam Anh Nguyen**, **Quoc Bao Nguyen** and **An Khuong Huynh** — thank you for weaving together a cohesive, deeply technical narrative that took the audience from outer operational architecture straight into the internals of AgentCore.
+- **Bao Chau Le Tu**: Big thanks for capturing these memorable moments on stage.
 
 Finally, thank you to every student and attendee who stayed until the end, asked sharp architectural questions, and explored alongside us what it truly takes to make AI ready for the enterprise.

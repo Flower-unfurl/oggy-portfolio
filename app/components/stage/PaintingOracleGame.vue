@@ -92,9 +92,7 @@ async function copyReflection() {
         key="deck"
       >
         <div class="mx-auto max-w-2xl text-center">
-          <p class="label-mono text-accent">
-            ✦ {{ t('oracle.eyebrow') }}
-          </p>
+          <WingEyebrow room="archive" />
           <h2 class="mask-reveal mt-3 font-display text-3xl text-primary sm:text-4xl md:text-5xl">
             {{ t('oracle.title') }}
           </h2>

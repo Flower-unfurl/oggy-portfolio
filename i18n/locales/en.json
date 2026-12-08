@@ -19,9 +19,9 @@
       "summary": "Live AWS architecture topology, flagship masterpiece, and engineering blueprints."
     },
     "archive": {
-      "short": "Archive",
-      "name": "Archive & Contact",
-      "alt": "Thư khố & Liên hệ",
+      "short": "Letters",
+      "name": "Letters & Contact",
+      "alt": "Thư ngỏ & Liên hệ",
       "summary": "Engineering notes, recruiter contact, bilingual CV downloads, and a quiet closing reflection."
     }
   },
@@ -89,14 +89,12 @@
     "storySubtitle": "A quiet chronicle from midnight logs to cloud architecture."
   },
   "vestibule": {
-    "eyebrow": "Personal Museum · Engineering & Poetics",
     "headlineRole": "DevOps Engineer crafting quiet cloud infrastructure and expressive interfaces.",
     "enter": "Explore My Stage",
     "openFloorplan": "Floorplan",
     "commandHint": "Scroll for philosophy · Ctrl + K for quick commands",
     "hint": "Every wing bridges classical stillness with resilient systems engineering.",
     "paintingAlt": "Portrait of Duong Phuc Khang (OggyKhang) by the night sea",
-    "salonEyebrow": "Core Metaphor · The Swan & The Peacock",
     "salonTitle": "Serene beneath the water, radiant on stage",
     "swanTitle": "The Swan — Systems Beneath",
     "swanDesc": "Terraform modules, immutable Docker builds, and ECS services running reliably out of sight so products glide effortlessly.",
@@ -105,7 +103,6 @@
   },
   "portrait": {
     "intro": "A portrait drawn through operational discipline, cloud engineering craft, and personal story.",
-    "specimenTitle": "Personal Portrait Plate",
     "specimenSubtitle": "Ready for OggyKhang real portrait photograph",
     "summaryRole": "Target Role",
     "summaryRoleValue": "DevOps / Cloud Engineer",
@@ -120,7 +117,6 @@
     "skillsTitle": "Engineering & Infrastructure Matrix"
   },
   "stage": {
-    "eyebrow": "II · My Stage · Speaker & Community",
     "title": "Stepping into the light to share what endures",
     "intro": "A stage is more than slides — it is where real production lessons become shared clarity for engineers and builders.",
     "statTalks": "Community talks",
@@ -208,7 +204,6 @@
   "gallery": {
     "intro": "Each project is an engineering artifact — open its drawer to flip between Story and Technical Blueprint.",
     "flagshipBadge": "Flagship Exhibit",
-    "showcaseEyebrow": "3 Featured Projects",
     "showcaseTitle": "Project Showcase",
     "prevWork": "Previous project",
     "nextWork": "Next project",
@@ -239,7 +234,6 @@
     "matrixColAction": "Inspect"
   },
   "oracle": {
-    "eyebrow": "Gallery Oracle · Closing Reflection",
     "title": "Choose a face-down frame",
     "subtitle": "Turn over one of the museum frames to reveal a painting, a brief curatorial note, and a reflection on life and craft.",
     "cardLabel": "Mystery Frame {numeral}",
@@ -292,10 +286,10 @@
   },
   "journal": {
     "intro": "Technical field notes written between deployments and reflections on craft.",
-    "empty": "The archive is still empty. The first pages are being written.",
+    "empty": "No letter has been sent yet. The first pages are being written.",
     "read": "Read in Drawer",
-    "back": "Back to Archive & Contact",
-    "backToExhibit": "Back to Archive",
+    "back": "Back to Letters & Contact",
+    "backToExhibit": "Back to Letters",
     "readingRoom": "Reading room"
   },
   "correspondence": {
@@ -306,10 +300,9 @@
     "write": "Send Direct Email",
     "copyEmail": "Copy address",
     "copiedEmail": "Copied!",
-    "elsewhere": "Engineering Profiles",
-    "cv": "Curriculum Vitae",
-    "cvVi": "Download Vietnamese CV",
-    "cvEn": "Download English CV",
+    "elsewhere": "Elsewhere",
+    "downloadCv": "Download CV (PDF)",
+    "newTab": "opens in a new tab",
     "paintingAlt": "Hands reaching up among white swans"
   },
   "error": {

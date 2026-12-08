@@ -54,9 +54,7 @@ onMounted(() => {
     <template #slide-1>
       <div class="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p class="label-mono text-accent">
-            I · {{ t('vestibule.eyebrow') }}
-          </p>
+          <WingEyebrow room="portrait" />
 
           <h1 class="mask-reveal mt-4 font-display text-4xl leading-[1.03] text-primary sm:text-6xl xl:text-7xl">
             {{ SITE.name }}
@@ -134,9 +132,7 @@ onMounted(() => {
     <template #slide-2>
       <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
-          <p class="label-mono text-accent">
-            I · 02 / 04 · {{ t('vestibule.salonEyebrow') }}
-          </p>
+          <WingEyebrow room="portrait" />
           <h2 class="mask-reveal mt-3 font-display text-3xl leading-tight text-primary sm:text-4xl md:text-5xl">
             {{ t('vestibule.salonTitle') }}
           </h2>
@@ -267,9 +263,7 @@ onMounted(() => {
         </div>
 
         <div>
-          <p class="label-mono text-accent">
-            I · 04 / 04 · {{ t('portrait.specimenTitle') }}
-          </p>
+          <WingEyebrow room="portrait" />
           <h2 class="mask-reveal mt-2 font-display text-3xl text-primary sm:text-4xl">
             {{ t('portrait.storyHeading') }}
           </h2>

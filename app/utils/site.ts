@@ -1,6 +1,6 @@
 /**
  * Thông tin cố định của chủ bảo tàng. Sửa ở đây, mọi trang tự cập nhật.
- * TODO(OggyKhang): điền email, GitHub, LinkedIn và file CV thật.
+ * TODO(OggyKhang): điền email và file CV tiếng Anh thật.
  */
 export const SITE = {
   name: 'Dương Phúc Khang',
@@ -13,8 +13,8 @@ export const SITE = {
   },
   email: 'hello@oggykhang.example',
   socials: [
-    { key: 'github', label: 'GitHub', href: 'https://github.com/', icon: 'ph:github-logo-light' },
-    { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'ph:linkedin-logo-light' },
+    { key: 'github', label: 'GitHub', href: 'https://github.com/Flower-unfurl', icon: 'ph:github-logo-light' },
+    { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/khang-d%C6%B0%C6%A1ng-ph%C3%BAc-921a64408/', icon: 'ph:linkedin-logo-light' },
   ],
   cv: {
     vi: '/cv/cv.pdf',
